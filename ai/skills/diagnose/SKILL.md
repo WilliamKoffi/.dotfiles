@@ -34,6 +34,21 @@ MODE="${MODE:-diag}"                      # diag (default) | fix
 BASE=/tmp/<slug>
 OUT="$BASE/$(date +%Y%m%d-%H%M%S)"
 
+# Colors (auto-disabled if not a tty or NO_COLOR is set)
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  C_RESET=$'\033[0m'
+  C_BOLD=$'\033[1m'
+  C_DIM=$'\033[2m'
+  C_RED=$'\033[31m'
+  C_GREEN=$'\033[32m'
+  C_YELLOW=$'\033[33m'
+  C_BLUE=$'\033[34m'
+  C_MAGENTA=$'\033[35m'
+  C_CYAN=$'\033[36m'
+else
+  C_RESET='' C_BOLD='' C_DIM='' C_RED='' C_GREEN='' C_YELLOW='' C_BLUE='' C_MAGENTA='' C_CYAN=''
+fi
+
 notify_user() {
   local exit_code=$?
   local title="<slug> ($MODE)"
@@ -52,31 +67,39 @@ notify_user() {
 trap notify_user EXIT
 
 # refuse a pre-existing dir we don't own (sticky /tmp hazard)
-[ -e "$BASE" ] && [ ! -O "$BASE" ] && { echo "$BASE not owned by $USER"; exit 1; }
+[ -e "$BASE" ] && [ ! -O "$BASE" ] && { echo "${C_RED}${C_BOLD}[ERROR]${C_RESET} $BASE not owned by $USER" >&2; exit 1; }
 mkdir -p "$OUT" && chmod 700 "$BASE" "$OUT"
 ln -sfn "$OUT" "$BASE/latest"
 
 sudo -v || exit 1                         # one clean prompt, before any output
 
+printf "${C_BLUE}${C_BOLD}=== [%s] Starting (%s) ===${C_RESET}\n" "<slug>" "$MODE" | tee -a "$OUT/run.log"
+
 run_step() {                              # run_step <name> <cmd...>
   local name=$1; shift
-  echo "--- $name ---" | tee -a "$OUT/run.log"
+  printf "\n${C_CYAN}${C_BOLD}--- [%s] ---${C_RESET} ${C_DIM}%s${C_RESET}\n" "$name" "$*" | tee -a "$OUT/run.log"
   "$@" 2>&1 | tee "$OUT/$name.log"
-  printf '%s\t%s\n' "$name" "${PIPESTATUS[0]}" >> "$OUT/status.tsv"
+  local code=${PIPESTATUS[0]}
+  printf '%s\t%s\n' "$name" "$code" >> "$OUT/status.tsv"
+  if [ "$code" -eq 0 ]; then
+    printf "${C_GREEN}${C_BOLD}  ✓ [%s] OK${C_RESET}\n" "$name" | tee -a "$OUT/run.log"
+  else
+    printf "${C_RED}${C_BOLD}  ✗ [%s] FAILED (exit %s)${C_RESET}\n" "$name" "$code" | tee -a "$OUT/run.log"
+  fi
 }
 
 run_step env sh -c 'date; hostname; uname -a; cat /etc/os-release'
 run_step <step> sudo <command>
 
 if [ "$MODE" = fix ]; then
-  echo "MUTATING: <list every change>" | tee -a "$OUT/run.log"
+  printf "\n${C_YELLOW}${C_BOLD}⚠️  MUTATING: <list every change>${C_RESET}\n" | tee -a "$OUT/run.log"
   cp <file> "$OUT/x.before"
   run_step apply sudo <mutating command>
   cp <file> "$OUT/x.after"
   diff -u "$OUT/x.before" "$OUT/x.after" | tee "$OUT/x.diff"
 fi
 
-echo "Logs: $OUT" | tee -a "$OUT/run.log"
+printf "\n${C_GREEN}${C_BOLD}✔ Complete. Logs saved to: %s${C_RESET}\n" "$OUT" | tee -a "$OUT/run.log"
 ```
 
 Rules:
@@ -84,6 +107,7 @@ Rules:
   recorded exit code. Never bare `> file` for output the user needs now.
 - `${PIPESTATUS[0]}` is mandatory: with `tee` in the pipe, `$?` is tee's.
 - Timestamped run dir + `latest` symlink. Never truncate a previous run.
+- Colorful output: Use ANSI color variables (respecting TTY and `NO_COLOR`) to distinguish step starts (cyan/blue), success (`✓ [OK]` in green), failure (`✗ [FAIL]` in bold red), mutations (`⚠️ MUTATING` in yellow), and log paths.
 - Default `MODE=diag` is strictly read-only. All mutation lives behind
   `MODE=fix` and prints its full manifest before executing.
 - Idempotent and re-runnable.
