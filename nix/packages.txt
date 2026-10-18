@@ -3,7 +3,6 @@ github:nix-community/nixGL#default
 
 # desktop / wayland (niri session)
 nixpkgs#niri
-nixpkgs#ironbar
 nixpkgs#fuzzel
 nixpkgs#swaybg
 nixpkgs#xwayland-satellite

@@ -1,0 +1,70 @@
+{
+    "position": "top",
+    "layer": "top",
+    "height": 16,
+    "modules-left": [
+        "custom/launcher",
+        "niri/window"
+    ],
+    "modules-center": [
+        "niri/workspaces"
+    ],
+    "modules-right": [
+        "custom/power",
+        "cpu",
+        "memory",
+        "disk",
+        "pulseaudio",
+        "tray",
+        "clock"
+    ],
+    "custom/launcher": {
+        "format": "󰣚",
+        "on-click": "fuzzel",
+        "tooltip-format": "Search apps"
+    },
+    "niri/window": {
+        "icon": true,
+        "icon-size": 14
+    },
+    "niri/workspaces": {
+        "all-outputs": true
+    },
+    "custom/power": {
+        "exec": "~/.dotfiles/scripts/waybar-power.sh",
+        "interval": 10,
+        "tooltip": false
+    },
+    "cpu": {
+        "format": "󰍛 {usage}%",
+        "interval": 5
+    },
+    "memory": {
+        "format": " {percentage}%",
+        "interval": 5
+    },
+    "disk": {
+        "format": "󰋊 {percentage_used}%",
+        "interval": 20,
+        "path": "/"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": " Muted",
+        "format-icons": {
+            "default": [
+                "",
+                ""
+            ]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+    "clock": {
+        "format": "󰃅 {:%d/%m  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    }
+}

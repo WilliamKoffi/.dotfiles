@@ -1,0 +1,137 @@
+/* niri bar. Same Rosé Pine corner-badge design as the old ironbar
+ * style.css, remapped onto waybar's module ids. ironbar's single
+ * sys_info badge is waybar's #cpu + #memory + #disk, glued together. */
+
+@define-color base            #191724;
+@define-color surface         #1f1d2e;
+@define-color overlay         #26233a;
+
+@define-color muted           #6e6a86;
+@define-color subtle          #908caa;
+@define-color text            #e0def4;
+
+@define-color love            #eb6f92;
+@define-color gold            #f6c177;
+@define-color rose            #ebbcba;
+@define-color pine            #31748f;
+@define-color foam            #9ccfd8;
+@define-color iris            #c4a7e7;
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "FiraCode Nerd Font", "Roboto Mono", monospace;
+    font-weight: bold;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(21, 18, 27, 0);
+    color: @text;
+}
+
+tooltip {
+    background-color: @base;
+    border-radius: 10px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: @overlay;
+}
+
+#custom-launcher,
+#window,
+#workspaces,
+#custom-power,
+#cpu,
+#memory,
+#disk,
+#pulseaudio,
+#tray,
+#clock {
+    background-color: @base;
+    padding: 0px 10px;
+    border-left: 1px solid @overlay;
+    border-bottom: 1px solid @overlay;
+    border-right: 1px solid @overlay;
+}
+
+/* left group: launcher + focused window, attached */
+#custom-launcher {
+    color: @text;
+    border-radius: 0px 0px 0px 10px;
+    margin-left: 10px;
+    border-right: 0px;
+}
+
+#window {
+    color: @subtle;
+    border-radius: 0px 0px 10px 0px;
+    border-left: 0px;
+}
+
+/* center: workspaces, standalone badge */
+#workspaces {
+    color: @text;
+    border-radius: 0px 0px 10px 10px;
+    padding: 0px 2px;
+}
+
+#workspaces button {
+    padding: 4px 6px;
+    margin: 4px 2px;
+    border-radius: 8px;
+    color: @muted;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    min-width: 0;
+    transition: all 0.2s ease-in-out;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    color: @base;
+    background: @iris;
+}
+
+#workspaces button:hover {
+    color: @text;
+    background: @overlay;
+}
+
+/* right group: power + cpu/memory/disk + volume, attached */
+#custom-power {
+    color: @iris;
+    border-radius: 0px 0px 0px 10px;
+    margin-left: 10px;
+    border-right: 0px;
+}
+
+#cpu,
+#memory,
+#disk {
+    color: @foam;
+    border-left: 0px;
+    border-right: 0px;
+}
+
+#pulseaudio {
+    color: @rose;
+    border-radius: 0px 0px 10px 0px;
+    border-left: 0px;
+    margin-right: 10px;
+}
+
+/* tray and clock: separate trailing badges */
+#tray {
+    color: @text;
+    border-radius: 0px 0px 10px 10px;
+    margin-right: 10px;
+}
+
+#clock {
+    color: @gold;
+    border-radius: 0px 0px 10px 10px;
+    margin-right: 10px;
+}
