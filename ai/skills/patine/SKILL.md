@@ -109,8 +109,26 @@ when the brief contradicts itself or contradicts a **Keep** item.
 
 `bun trash/playground/<ctx>/server.ts` serves the folder on port 3333. Set
 `API_PROXY=http://localhost:8000/v1` to map `/api/*` to a local API when pages use
-live data, and `PUBLIC_DIR=web/public` to serve the app's images. Give the user the
-URLs. If browser tools are available, take screenshots at 375 px and 1440 px and save
+live data, and `PUBLIC_DIR=web/public` to serve the app's images. `/` is the index:
+a link per `NN_*.html` page, the last edited one highlighted as « en cours », then
+the rendered `README.md`. Every HTML page is live: it reloads when a playground
+file changes, and when someone opens a page with `?pilot`, every other viewer
+follows the pages and variants they open (late joiners land on the pilot's page).
+The server also turns each page's switcher bar into a floating panel (drag it by
+its grip, fold it with –/+; position kept per browser), so it stays reachable while
+scrolling. Its ⌂ button goes back to the index. A page that reviews one section of
+a longer page declares it with `<body data-unit="<selector>">`; every load (variant,
+state, pilot) then scrolls to that section.
+The panel also holds a vote: each viewer types a name, picks one or more variants and
+may add a one-line reason (« Pourquoi ? »)
+(the keys of the page's `VARIANTS`); everyone sees every pick live, and the picks are
+kept per page in `<ctx>/votes.json`. Read that file before recording a decision, and
+quote it in `events.md`. Live updates use a stream and fall back to polling every 2.5 s when a
+proxy holds the stream back (Cloudflare quick tunnels do), so a shared tunnel to the
+playground port works for remote viewers. `?solo` opts a viewer out (use it for your own browser checks during a review).
+While building a unit, write one line naming it to `<ctx>/.building`: `/` shows it
+as « en construction » to every viewer; delete the file when the unit is ready.
+Give the user the index and the page URLs, and the pilot URL for a shared review. If browser tools are available, take screenshots at 375 px and 1440 px and save
 them in `screenshots/`.
 
 ## 5. Unit by unit

@@ -14,7 +14,8 @@
     - hooks other code relies on: …
   -->
 </head>
-<body class="min-h-screen">
+<!-- data-unit: selector of the section under review when the page shows its neighbours too; loads scroll to it -->
+<body class="min-h-screen" data-unit="">
 
   <!-- Playground switcher (not part of the design) -->
   <div class="sticky top-0 z-[90] bg-[#0F0E0D] text-[#d6d3d1] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs" style="font-family: system-ui, sans-serif">
@@ -24,8 +25,8 @@
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <span data-themes class="flex gap-1"></span>
-      <span data-states class="flex gap-1"></span>
-      <span data-variants class="flex gap-1"></span>
+      <span data-states class="flex flex-wrap gap-1"></span>
+      <span data-variants class="flex flex-wrap gap-1"></span>
     </div>
   </div>
 
