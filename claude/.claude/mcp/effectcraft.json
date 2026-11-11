@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "effectcraft": { "command": "effectcraft-cli", "args": ["mcp", "--bridge", "9123"] }
+  }
+}

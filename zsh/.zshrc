@@ -150,6 +150,9 @@ bindkey '^E' forward-word
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+alias claude:mcp="claude:mcp.sh"
+alias agy:mcp="agy:mcp.sh"
+alias opencode:mcp="opencode:mcp.sh"
 
 # ─── Additional Sources ───────────────────────────────────────────────────────
 source "$HOME/.dotfiles/bash/.config/bash/main.sh"
