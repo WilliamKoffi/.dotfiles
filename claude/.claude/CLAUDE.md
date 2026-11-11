@@ -21,3 +21,5 @@ When the user types `/graphify`, use the installed graphify skill or instruction
 
 Do not add a `Co-Authored-By:` trailer (or any co-author attribution) to commit
 messages or PR bodies.
+
+@~/.dotfiles/ai/delegation.md

@@ -1,4 +1,7 @@
 {
+  "env": {
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
+  },
   "permissions": {
     "allow": [
       "Bash(rg *)",
@@ -7,7 +10,9 @@
       "Bash(graft:*)",
       "Bash(npx graft:*)",
       "Bash(graft-dev:*)",
-      "Bash(node dist/cli.js:*)"
+      "Bash(node dist/cli.js:*)",
+      "Bash(ai:delegate.sh:*)",
+      "Bash(~/.local/bin/ai:delegate.sh:*)"
     ]
   },
   "model": "sonnet",
@@ -34,7 +39,11 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "autoCompactWindow": 900000
+      "effortLevel": "high",
+      "autoCompactWindow": 500000
+    },
+    "claude-opus-4-8": {
+      "effortLevel": "medium"
     }
   },
   "tui": "fullscreen",
@@ -65,7 +74,7 @@
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
       "### User-specific",
       "**Primary use of Claude Code**: software development",
-      "**Trusted repo**: /home/llyam/lab/dev/projects/portfolio (origin: https://github.com/WilliamKoffi/portfolio-llyamk3i.git) — PUBLIC repo, so only this repo's own work belongs in commits/pushes here; confidential/secret material is never cleared by visibility",
+      "**Trusted repo**: ~/lab/dev/projects/portfolio (origin: https://github.com/WilliamKoffi/portfolio-llyamk3i.git) — PUBLIC repo, so only this repo's own work belongs in commits/pushes here; confidential/secret material is never cleared by visibility",
       "**Org-specific CLIs**: None configured"
     ]
   }
