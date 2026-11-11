@@ -5,6 +5,9 @@
 # Add deno completions to search path
 if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/.zsh/completions:$FPATH"; fi
 
+# Debian keeps admin tools (sysctl, zramctl, ip) in sbin, off the user PATH
+if [[ ":$PATH:" != *":/usr/sbin:"* ]]; then export PATH="$PATH:/usr/sbin:/sbin"; fi
+
 export SUDO_EDITOR=vim
 export ZSH="$HOME/.oh-my-zsh"
 

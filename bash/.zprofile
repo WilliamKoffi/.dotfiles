@@ -9,3 +9,11 @@ fi
 if [ -f "$HOME/.profile" ]; then
     . "$HOME/.profile"
 fi
+
+# User binaries (Pub cache and OpenCode)
+typeset -U path PATH
+path+=(
+    "$HOME/.pub-cache/bin"
+    "$HOME/.opencode/bin"
+)
+export PATH
