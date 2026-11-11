@@ -41,6 +41,8 @@
     }
     // States toggled by URL flags: &empty, &loading, &error, &guest …
     const STATES = ['empty', 'loading', 'error']
+    // States that cannot be on together: turning one on turns the others of its group off
+    const EXCLUSIVE = []
 
     const params = new URLSearchParams(location.search)
     const V = params.get('v') in VARIANTS ? params.get('v') : 'a'
@@ -58,7 +60,7 @@
     document.querySelector('[data-variants]').innerHTML =
       Object.entries(VARIANTS).map(([k, x]) => pill(x.name, url({ v: k }), k === V)).join('')
     document.querySelector('[data-states]').innerHTML =
-      STATES.map((s) => pill(s, url({ [s]: S[s] ? null : '' }), S[s])).join('')
+      STATES.map((s) => pill(s, url({ ...Object.fromEntries(EXCLUSIVE.filter((g) => g.includes(s)).flat().map((x) => [x, null])), [s]: S[s] ? null : '' }), S[s])).join('')
     if (Object.keys(THEMES).length > 1) {
       document.querySelector('[data-themes]').innerHTML =
         Object.entries(THEMES).map(([k, t]) => pill(t.name, url({ theme: k }), k === THEME_KEY)).join('')

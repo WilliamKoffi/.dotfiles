@@ -140,7 +140,9 @@ inside the theme:
 - Use only the tokens. A hex or font not in `theme.js` means the theme is missing
   something: add the token, don't hard-code it.
 - Show real content and the states that matter (empty, loading, error, logged out,
-  long names, many items), each behind a switcher toggle.
+  long names, many items), each behind a switcher toggle. States that cannot be true together
+  (empty and many, success and error) go in one `EXCLUSIVE` group, so turning one
+  on turns the others off.
 - Make it work at 375 px and at desktop width, with keyboard focus visible and
   `prefers-reduced-motion` respected.
 - Keep the project's behaviour contracts (what links where, which fields, which
