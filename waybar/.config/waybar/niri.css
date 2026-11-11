@@ -46,7 +46,7 @@ tooltip {
 #cpu,
 #memory,
 #disk,
-#pulseaudio,
+#custom-audio,
 #tray,
 #clock {
     background-color: @base;
@@ -116,11 +116,20 @@ tooltip {
     border-right: 0px;
 }
 
-#pulseaudio {
+#custom-audio {
     color: @rose;
     border-radius: 0px 0px 10px 0px;
     border-left: 0px;
     margin-right: 10px;
+}
+
+/* audio masked with the screencast: say so, quietly */
+#custom-audio.muted {
+    color: @love;
+}
+
+#custom-audio.off {
+    color: @muted;
 }
 
 /* tray and clock: separate trailing badges */

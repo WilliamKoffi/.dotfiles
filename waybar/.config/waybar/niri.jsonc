@@ -14,7 +14,7 @@
         "cpu",
         "memory",
         "disk",
-        "pulseaudio",
+        "custom/audio",
         "tray",
         "clock"
     ],
@@ -48,16 +48,14 @@
         "interval": 20,
         "path": "/"
     },
-    "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": " Muted",
-        "format-icons": {
-            "default": [
-                "",
-                ""
-            ]
-        },
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    "custom/audio": {
+        "exec": "$HOME/.dotfiles/scripts/waybar-audio.sh",
+        "return-type": "json",
+        "interval": 2,
+        "format": "{}",
+        "on-click": "$HOME/.dotfiles/scripts/waybar-audio.sh toggle",
+        "on-scroll-up": "$HOME/.dotfiles/scripts/waybar-audio.sh up",
+        "on-scroll-down": "$HOME/.dotfiles/scripts/waybar-audio.sh down"
     },
     "tray": {
         "icon-size": 16,
