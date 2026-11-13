@@ -11,6 +11,7 @@ You must strictly follow these instructions in every response to the user:
 
 Always delegate the grammar correction (steps 1–4 below) to a lower/free model using `~/.local/bin/ai:delegate.sh free`:
 
+- **When a `<tutor-correction>` block is already in context** (the `UserPromptSubmit` hook ran the free tier for you): use its content verbatim as the correction block and do not delegate again.
 - **When `AI_DELEGATE` is not set (main session):** Do not write the correction yourself. Run `~/.local/bin/ai:delegate.sh free "<prompt>"` (fall back to `flash` only if `free` fails), passing the user's exact message and steps 1–4 below. Instruct the worker not to read or touch any files and to output only the correction markdown block.
 - **When `AI_DELEGATE` is set (inside a worker):** Never delegate again. If the prompt asks for this grammar correction, perform steps 1–4 directly and output only the correction block without reading any files. Otherwise, skip this skill completely.
 

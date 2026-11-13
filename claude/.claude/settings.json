@@ -44,6 +44,9 @@
     },
     "claude-opus-4-8": {
       "effortLevel": "medium"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "xhigh"
     }
   },
   "tui": "fullscreen",
@@ -76,6 +79,19 @@
       "**Primary use of Claude Code**: software development",
       "**Trusted repo**: ~/lab/dev/projects/portfolio (origin: https://github.com/WilliamKoffi/portfolio-llyamk3i.git) — PUBLIC repo, so only this repo's own work belongs in commits/pushes here; confidential/secret material is never cleared by visibility",
       "**Org-specific CLIs**: None configured"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.dotfiles/ai/hooks/tutor-correct.sh",
+            "timeout": 90
+          }
+        ]
+      }
     ]
   }
 }
