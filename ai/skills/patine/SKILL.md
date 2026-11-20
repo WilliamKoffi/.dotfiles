@@ -116,7 +116,10 @@ file changes, and when someone opens a page with `?pilot`, every other viewer
 follows the pages and variants they open (late joiners land on the pilot's page).
 The server also turns each page's switcher bar into a floating panel (drag it by
 its grip, fold it with –/+; position kept per browser), so it stays reachable while
-scrolling. Its ⌂ button goes back to the index. A page that reviews one section of
+scrolling. Its ⌂ button goes back to the index. Its three device buttons (phone,
+tablet and desktop icons) show the same page in a frame 390 px or 820 px wide, or at full
+width; the choice is kept per browser, and the frame reloads and follows the pilot with
+its parent page. A page that reviews one section of
 a longer page declares it with `<body data-unit="<selector>">`; every load (variant,
 state, pilot) then scrolls to that section.
 The panel also holds a vote: each viewer types a name, picks one or more variants and

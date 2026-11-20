@@ -286,7 +286,7 @@ main() {
     mapfile -t pkgs < <(awk -F'\t' '$4 == "" { print $1 }' <<< "$outdated")
     if [ ${#pkgs[@]} -gt 0 ]; then
         echo "Upgrading ${#pkgs[@]} package(s) via Nix profile..."
-        "$NIX_BIN" profile upgrade --impure "${pkgs[@]}"
+        "$NIX_BIN" profile upgrade --impure --option allow-import-from-derivation true "${pkgs[@]}"
     fi
 
     local name new_ref failed=0

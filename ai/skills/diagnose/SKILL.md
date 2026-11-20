@@ -1,6 +1,6 @@
 ---
 name: diagnose
-description: Write a self-contained diagnostic (or gated fix) bash script to /tmp that the user runs in their own terminal — for anything needing sudo, a real TTY, or a reboot in between. Tees every step live to their terminal, notifies the desktop on completion, and archives per-step logs plus exit codes to a timestamped folder Claude reads back afterward.
+description: Write a self-contained diagnostic (or gated fix) bash script to /tmp that the user runs in their own terminal — for anything needing sudo, a real TTY, or a reboot in between. Tees every step live to their terminal, notifies the desktop on completion, and archives per-step logs plus exit codes to a timestamped folder Claude reads back afterward. Remote mode: one cloudflared relay serves every script to a remote box (`curl $R/run/<name> | bash`) and collects each output with the script that produced it.
 argument-hint: [slug] [problem description]
 disable-model-invocation: true
 allowed-tools: Write, Read, Bash(chmod:*), Bash(ls:*)
@@ -115,6 +115,67 @@ In order, stopping as soon as the answer is clear:
 
 Comparing runs: diff `status.tsv` across two timestamped dirs first.
 
+## Remote mode (one tunnel, many scripts)
+
+Use this when the target machine is not the user's local one: a VPS reached
+only through VNC or a web console, a box with no SSH yet. One relay runs
+for the whole session. Claude adds or rewrites scripts on the local disk.
+On the remote, only the script name in the URL changes. Every run posts its
+output back, together with the exact script that produced it.
+
+Pieces (in this skill's folder):
+- `scripts/relay.sh <slug>` starts `relay.py` on 127.0.0.1 and one
+  `cloudflared` quick tunnel, then prints `R=<url>/<token>`. It keeps
+  running until Ctrl-C.
+- `scripts/relay.py` serves `/tmp/<slug>/remote/scripts/<name>.sh` and reads
+  it from disk on every request, so an edit takes effect without a restart.
+
+Endpoints, all under the random token, so a guessed tunnel URL returns
+nothing:
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET $R/` | the names of the available scripts |
+| `GET $R/s/<name>` | the raw script |
+| `GET $R/run/<name>` | a wrapper that fetches the script, runs it with `tee`, and POSTs a tar.gz of `script.sh` + `output.log` + `meta.txt` (rc, date, host, user, uname) |
+| `POST $R/report` | stores the report and echoes its tail in the relay terminal |
+
+Write scope in remote mode: `/tmp/<slug>/remote/scripts/<name>.sh` only.
+The relay creates and owns everything else under `/tmp/<slug>/remote/`.
+
+Handoff, once:
+
+```
+bash ~/.dotfiles/ai/skills/diagnose/scripts/relay.sh <slug>   # local terminal
+R=https://<sub>.trycloudflare.com/<token>                    # remote shell
+```
+
+Then for each new or updated script, Claude only gives the name:
+
+```
+curl -fsSL $R/run/<name> | bash
+```
+
+Remote script rules:
+- Same shape as above (`run_step`, `MODE`, PIPESTATUS), but `BASE` lives on
+  the remote (`/tmp/<slug>`). The posted `output.log` is what Claude reads.
+- Drop `sudo -v` and `notify-send` when the remote shell is already root and
+  headless. The relay terminal already shows each report as it arrives.
+- `MODE=fix` passes through: `curl -fsSL $R/run/<name> | MODE=fix bash`.
+- Name scripts by intent and version them by name when the old output must
+  stay comparable: `ssh-diag`, `ssh-fix`, `ssh-diag2`.
+- The URL is a live channel into a root shell. Never serve secrets, and stop
+  the relay when the session ends.
+
+Read-back in remote mode:
+1. `/tmp/<slug>/remote/reports/index.tsv`, one line per run:
+   dir, name, rc, script sha, host.
+2. `/tmp/<slug>/remote/reports/latest/output.log`, then `meta.txt`.
+3. `script.sh` in the same dir. It is the exact version that ran, and
+   its sha ties the output to the edit that produced it.
+4. The relay URL, while the relay is up: `/tmp/<slug>/remote/url`.
+
 ## Cleanup
 
-Scratch artifacts. `rm -rf /tmp/<slug>*` once resolved.
+Scratch artifacts. `rm -rf /tmp/<slug>*` once resolved (the relay removes
+its `url` file on exit).

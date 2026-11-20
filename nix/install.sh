@@ -144,7 +144,7 @@ install_packages() {
     done
     echo ""
 
-    "$nix_bin" profile add --impure "${pkgs[@]}"
+    "$nix_bin" profile add --impure --option allow-import-from-derivation true "${pkgs[@]}"
 }
 
 main() {

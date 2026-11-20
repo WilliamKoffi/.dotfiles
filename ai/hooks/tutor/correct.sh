@@ -6,6 +6,10 @@
 prompt=$(jq -r '.prompt // empty') || exit 0
 [[ -z $prompt || $prompt == /* ]] && exit 0     # nothing to correct, or a slash command
 
+# Correct only what the user typed: drop pasted blocks and fenced code/logs.
+prompt=$(printf '%s' "$prompt" | perl -0pe 's/<pasted_content\b[^>]*>.*?<\/pasted_content>//gs; s/^```.*?^```[^\n]*\n?//gms')
+[[ -z ${prompt//[[:space:]]/} ]] && exit 0      # nothing typed besides the paste
+
 out=$(printf '%s' "Do not read or touch any files. Output only the correction markdown block, nothing else.
 Detect the language of the message below. Under a heading written in that language (e.g. '### Corrected Version'), rewrite the message in correct, natural form of that same language; never translate. If there are spelling or grammar mistakes, add short, polite notes in that language. If languages are mixed, correct in the dominant one and note the borrowed words.
 

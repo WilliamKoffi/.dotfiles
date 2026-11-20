@@ -37,6 +37,7 @@ watch(import.meta.dir, { recursive: true }, (_, file) => {
 setInterval(() => send({ type: 'ping' }), 15000)
 
 const LIVE = `<script>(() => {
+  if (window !== top) return // device preview frame: its parent page reloads and follows the pilot for it
   const p = new URLSearchParams(location.search)
   try { if (p.has('pilot')) sessionStorage.pilot = '1' } catch {}
   const pilot = (() => { try { return sessionStorage.pilot === '1' } catch { return false } })()
@@ -72,9 +73,21 @@ const LIVE = `<script>(() => {
 
 // Variant pages: the switcher bar (the element holding [data-variants]) floats, is dragged by
 // its grip, folds with its button, and keeps position + fold state per browser.
+// Its device buttons (mobile 390 px, tablet 820 px, desktop) show the same page in a frame of that width.
 const SWITCHER = `<script>(() => {
+  // Unit under review: <body data-unit="<selector>"> → every load lands on it, under the fixed header.
+  const unit = document.body.dataset.unit
+  if (unit && !location.hash) {
+    const go = () => { const el = document.querySelector(unit); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }) }
+    document.fonts.ready.then(() => requestAnimationFrame(() => setTimeout(go, 120)))
+  }
   const bar = document.querySelector('[data-variants]')?.closest('body > *')
   if (!bar) return
+  if (window !== top) { // inside the device frame: the parent holds the panel
+    bar.style.display = 'none'
+    document.documentElement.style.scrollbarWidth = 'none' // phones and tablets overlay theirs: lay out at the full width
+    return
+  }
   const KEY = 'playground-switcher'
   let st = {}; try { st = JSON.parse(localStorage[KEY] || '{}') } catch {}
   const save = () => { try { localStorage[KEY] = JSON.stringify(st) } catch {} }
@@ -88,7 +101,42 @@ const SWITCHER = `<script>(() => {
   const home = document.createElement('a'); home.href = '/'; home.textContent = '⌂'; home.title = 'Accueil du playground'
   home.setAttribute('aria-label', 'Accueil du playground')
   Object.assign(home.style, { padding: '2px 8px', borderRadius: '8px', border: '1px solid rgb(255 255 255 / .2)', color: '#fff' })
-  head.prepend(grip, home); head.append(fold)
+  // Device preview: the page again, in an iframe at that width, over the page; the choice is kept per browser.
+  const DEVICES = {
+    mobile: [390, 'Mobile', '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'],
+    tablet: [820, 'Tablette', '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/>'],
+    desktop: [0, 'Ordinateur', '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'],
+  }
+  const devices = document.createElement('span'); Object.assign(devices.style, { display: 'inline-flex', gap: '4px' })
+  let stage = null
+  const setDevice = (d) => {
+    st.device = d
+    stage?.remove(); stage = null
+    document.documentElement.style.overflow = ''
+    const w = DEVICES[d][0]
+    if (w) {
+      stage = document.createElement('div')
+      Object.assign(stage.style, { position: 'fixed', inset: '0', zIndex: 2147482000, background: '#d6d3d1', padding: '16px', overflow: 'auto' })
+      const f = document.createElement('iframe'); f.src = location.href; f.title = 'Aperçu ' + DEVICES[d][1] + ', ' + w + ' px'
+      Object.assign(f.style, { display: 'block', width: w + 'px', height: '100%', margin: '0 auto', border: '0', borderRadius: '18px', background: '#fff', boxShadow: '0 12px 40px rgb(0 0 0 / .25)' })
+      stage.append(f); document.body.append(stage)
+      document.documentElement.style.overflow = 'hidden' // the page behind must not scroll under the frame
+    }
+    for (const b of devices.children) {
+      const on = b.dataset.device === d
+      b.setAttribute('aria-pressed', String(on))
+      Object.assign(b.style, on ? { background: '#fff', color: '#0F0E0D' } : { background: 'transparent', color: '#fff' })
+    }
+  }
+  for (const [d, [w, label, path]] of Object.entries(DEVICES)) {
+    const b = btn('', label + (w ? ' (' + w + ' px)' : ''))
+    b.dataset.device = d
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:block">' + path + '</svg>'
+    b.onclick = () => { setDevice(d); save() }
+    devices.append(b)
+  }
+  head.prepend(grip, home); head.append(devices, fold)
+  setDevice(DEVICES[st.device] ? st.device : 'desktop')
   const clamp = () => {
     const r = bar.getBoundingClientRect()
     st.x = Math.min(Math.max(8, st.x ?? innerWidth - r.width - 8), innerWidth - r.width - 8)
@@ -167,13 +215,6 @@ const SWITCHER = `<script>(() => {
 
   addEventListener('resize', clamp)
   setFold(!!st.folded)
-
-  // Unit under review: <body data-unit="<selector>"> → every load lands on it, under the fixed header.
-  const unit = document.body.dataset.unit
-  if (unit && !location.hash) {
-    const go = () => { const el = document.querySelector(unit); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }) }
-    document.fonts.ready.then(() => requestAnimationFrame(() => setTimeout(go, 120)))
-  }
 })()</script>`
 
 const withLive = (html: string) => {

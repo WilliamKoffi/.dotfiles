@@ -74,6 +74,7 @@ spawn-sh-at-startup "waybar -c ~/.config/waybar/niri.jsonc -s ~/.config/waybar/n
 // with no shell, so it can't expand ~ — needs the shell for that.
 spawn-sh-at-startup "swaybg -o eDP-1 -i ~/Pictures/Wallpaper/Elder-scrolls.jpg -m fill"
 spawn-at-startup "mako"
+spawn-at-startup "lxpolkit"
 // Native Wayland, not X11: keeps CopyQ from starting Xwayland. Capture
 // still goes through the wl-paste scripts below.
 spawn-sh-at-startup "QT_QPA_PLATFORM=wayland copyq"

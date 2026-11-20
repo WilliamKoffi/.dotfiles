@@ -15,7 +15,20 @@
       "Bash(~/.local/bin/ai:delegate.sh:*)"
     ]
   },
-  "model": "sonnet",
+  "model": "opus",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.dotfiles/ai/hooks/tutor/correct.sh",
+            "timeout": 90
+          }
+        ]
+      }
+    ]
+  },
   "footerLinksRegexes": [],
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
@@ -39,7 +52,7 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "high",
+      "effortLevel": "medium",
       "autoCompactWindow": 500000
     },
     "claude-opus-4-8": {
@@ -47,6 +60,10 @@
     },
     "claude-sonnet-5-5": {
       "effortLevel": "xhigh"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high",
+      "autoCompactWindow": 600000
     }
   },
   "tui": "fullscreen",
@@ -79,19 +96,6 @@
       "**Primary use of Claude Code**: software development",
       "**Trusted repo**: ~/lab/dev/projects/portfolio (origin: https://github.com/WilliamKoffi/portfolio-llyamk3i.git) — PUBLIC repo, so only this repo's own work belongs in commits/pushes here; confidential/secret material is never cleared by visibility",
       "**Org-specific CLIs**: None configured"
-    ]
-  },
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.dotfiles/ai/hooks/tutor-correct.sh",
-            "timeout": 90
-          }
-        ]
-      }
     ]
   }
 }

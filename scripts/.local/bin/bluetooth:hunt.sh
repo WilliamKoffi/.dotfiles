@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# bluetooth-find — locate a BLE device by RSSI proximity.
+# bluetooth:hunt — locate a BLE device by RSSI proximity.
 #
 # AirPods (and most earbuds) only advertise while out of the case, or in the
 # case with the lid open and the back button held ~5s (pairing mode). If they
 # are connected to a phone they stay silent to everyone else.
 #
-#   system:bluetooth-find.sh                       # hunt anything named "AirPods"
-#   system:bluetooth-find.sh --name="Bose"         # any other name pattern
-#   system:bluetooth-find.sh --mac=8A:9D:B4:6B:CD:3A
-#   system:bluetooth-find.sh --once                # one reading, then exit
+#   bluetooth:hunt.sh                       # hunt anything named "AirPods"
+#   bluetooth:hunt.sh --name="Bose"         # any other name pattern
+#   bluetooth:hunt.sh --mac=8A:9D:B4:6B:CD:3A
+#   bluetooth:hunt.sh --once                # one reading, then exit
 #
 # Walk slowly: -40 dBm is touching it, -90 dBm is the edge of range.
 
@@ -21,7 +21,7 @@ scan_secs=3600
 
 usage() {
     cat <<'EOF'
-usage: system:bluetooth-find.sh [--name=PATTERN] [--mac=MAC] [--once] [--timeout=SECS]
+usage: bluetooth:hunt.sh [--name=PATTERN] [--mac=MAC] [--once] [--timeout=SECS]
 
   -n, --name=PATTERN   device name to look for (case-insensitive), default "AirPods"
   -m, --mac=MAC        pin a MAC instead of resolving by name
@@ -34,7 +34,7 @@ EOF
 }
 
 die() {
-    printf 'system:bluetooth-find.sh: %s\n' "$1" >&2
+    printf 'bluetooth:hunt.sh: %s\n' "$1" >&2
     printf "try --help\n" >&2
     exit 2
 }
