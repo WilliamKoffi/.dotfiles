@@ -204,9 +204,9 @@ binds {
     Mod+WheelScrollUp { focus-workspace-up; }
 
     // Hardware controls
-    XF86AudioRaiseVolume allow-when-locked=true repeat=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"; }
-    XF86AudioLowerVolume allow-when-locked=true repeat=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
-    XF86AudioMute allow-when-locked=true repeat=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioRaiseVolume allow-when-locked=true repeat=true { spawn-sh "$HOME/.dotfiles/bin/waybar/audio.sh up"; }
+    XF86AudioLowerVolume allow-when-locked=true repeat=true { spawn-sh "$HOME/.dotfiles/bin/waybar/audio.sh down"; }
+    XF86AudioMute allow-when-locked=true repeat=true { spawn-sh "$HOME/.dotfiles/bin/waybar/audio.sh toggle"; }
     XF86AudioMicMute allow-when-locked=true repeat=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
     XF86MonBrightnessUp allow-when-locked=true repeat=true { spawn "brightnessctl" "s" "10%+"; }
     XF86MonBrightnessDown allow-when-locked=true repeat=true { spawn "brightnessctl" "s" "10%-"; }

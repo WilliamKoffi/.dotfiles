@@ -8,10 +8,17 @@ percent=$(echo "$info" | awk '/percentage:/{print $2}')
 
 if [[ "$state" == "charging" ]]; then
     echo "󰂄 $percent"
-elif [[ "$state" == "fully-charged" ]]; then
-    echo "󰁹 $percent"
-elif [[ -n "$percent" ]]; then
-    echo "󰁺 $percent"
-else
-    echo "󰚥 AC"
+    exit 0
 fi
+
+if [[ "$state" == "fully-charged" ]]; then
+    echo "󰁹 $percent"
+    exit 0
+fi
+
+if [[ -n "$percent" ]]; then
+    echo "󰁺 $percent"
+    exit 0
+fi
+
+echo "󰚥 AC"
