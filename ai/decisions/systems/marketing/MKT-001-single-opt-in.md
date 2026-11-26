@@ -1,13 +1,12 @@
----
-id: MKT-001
-title: "Newsletter sign-up is single opt-in"
-system: marketing
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "MKT-001"
+title = "Newsletter sign-up is single opt-in"
+system = "marketing"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # MKT-001 — Newsletter sign-up is single opt-in
 
 ## Decision

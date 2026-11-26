@@ -12,10 +12,9 @@ Generic systems (agents, money, …) are always offered; a framework brings its 
 import json
 import subprocess
 import sys
+import tomllib
 from datetime import date
 from pathlib import Path
-
-import yaml
 
 BASE = Path.home() / ".dotfiles/ai/decisions"
 SYSTEMS = BASE / "systems"
@@ -27,8 +26,17 @@ def fail(message):
 
 
 def split(path):
-    _, front, body = path.read_text().split("---", 2)
-    return yaml.safe_load(front), body.strip()
+    _, front, body = path.read_text().split("+++", 2)
+    return tomllib.loads(front), body.strip()
+
+
+def toml_lock(lock):
+    """tomllib only reads; the lock is flat enough to write by hand."""
+    out = [f"stack = {json.dumps(lock['stack'])}", f"base = {json.dumps(lock['base'])}",
+           f"commit = {json.dumps(lock['commit'])}", f"date = {lock['date']}"]
+    for d in lock["decisions"]:
+        out += ["", "[[decisions]]", f"local = {json.dumps(d['local'])}", f"id = {json.dumps(d['id'])}"]
+    return "\n".join(out) + "\n"
 
 
 def catalog():
@@ -146,7 +154,7 @@ def write(stack, chosen, target):
         rows.append(f"| {local} | [{item['title']}]({local}-{slug(item['path'])}.md) | {item['status']} | {id_}@{commit} |")
         lock["decisions"].append({"local": local, "id": id_})
     (folder / "README.md").write_text(REGISTER.format(rows="\n".join(rows)))
-    (Path(target) / "decisions.lock").write_text(yaml.safe_dump(lock, sort_keys=False))
+    (Path(target) / "decisions.lock").write_text(toml_lock(lock))
     print(f"wrote {len(chosen)} decisions to {folder}")
 
 

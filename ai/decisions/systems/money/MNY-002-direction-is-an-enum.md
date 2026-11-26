@@ -1,13 +1,12 @@
----
-id: MNY-002
-title: "The direction of money is an enum, never a sign"
-system: money
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [MNY-001]
-supersedes: null
----
++++
+id = "MNY-002"
+title = "The direction of money is an enum, never a sign"
+system = "money"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["MNY-001"]
++++
 # MNY-002 — The direction of money is an enum, never a sign
 
 ## Decision

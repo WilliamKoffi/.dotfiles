@@ -1,13 +1,12 @@
----
-id: RST-004
-title: "The toolchain is pinned in `rust-toolchain.toml`"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RST-004"
+title = "The toolchain is pinned in `rust-toolchain.toml`"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # RST-004 — The toolchain is pinned in `rust-toolchain.toml`
 
 ## Decision

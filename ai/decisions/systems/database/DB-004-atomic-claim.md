@@ -1,13 +1,12 @@
----
-id: DB-004
-title: "A once-only side effect claims a timestamp first"
-system: database
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "DB-004"
+title = "A once-only side effect claims a timestamp first"
+system = "database"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # DB-004 — A once-only side effect claims a timestamp first
 
 ## Decision

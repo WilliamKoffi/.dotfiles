@@ -1,13 +1,12 @@
----
-id: STK-001
-title: "pnpm is the package manager"
-system: stack
-status: locked
-date: 2026-09-27
-conflicts: [STK-002]
-requires: []
-supersedes: null
----
++++
+id = "STK-001"
+title = "pnpm is the package manager"
+system = "stack"
+status = "locked"
+date = 2026-09-27
+conflicts = ["STK-002"]
+requires = []
++++
 # STK-001 — pnpm is the package manager
 
 ## Decision

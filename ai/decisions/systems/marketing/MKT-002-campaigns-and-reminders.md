@@ -1,13 +1,12 @@
----
-id: MKT-002
-title: "Campaigns and reminders check consent at every send"
-system: marketing
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [MKT-001, DB-004]
-supersedes: null
----
++++
+id = "MKT-002"
+title = "Campaigns and reminders check consent at every send"
+system = "marketing"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["MKT-001", "DB-004"]
++++
 # MKT-002 — Campaigns and reminders check consent at every send
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: RST-008
-title: "No global state, minimal `pub`, traits only when shared"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RST-008"
+title = "No global state, minimal `pub`, traits only when shared"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # RST-008 — No global state, minimal `pub`, traits only when shared
 
 ## Decision

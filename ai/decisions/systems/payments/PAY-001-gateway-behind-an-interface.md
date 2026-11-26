@@ -1,13 +1,12 @@
----
-id: PAY-001
-title: "Payment gateways sit behind one interface"
-system: payments
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "PAY-001"
+title = "Payment gateways sit behind one interface"
+system = "payments"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # PAY-001 — Payment gateways sit behind one interface
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: MKT-004
-title: "A/B tests assign by hash and recommend a winner only on significance"
-system: marketing
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "MKT-004"
+title = "A/B tests assign by hash and recommend a winner only on significance"
+system = "marketing"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # MKT-004 — A/B tests assign by hash and recommend a winner only on significance
 
 ## Decision

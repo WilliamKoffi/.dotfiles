@@ -1,13 +1,12 @@
----
-id: OPS-003
-title: "The app ships a backup command; the operator owns the rest"
-system: ops
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "OPS-003"
+title = "The app ships a backup command; the operator owns the rest"
+system = "ops"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # OPS-003 — The app ships a backup command; the operator owns the rest
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: RST-013
-title: "Tests live in `tests/`, mirroring `src/`, as children of the module they test"
-system: rust
-status: locked
-date: 2026-10-05
-conflicts: []
-requires: [RST-003, RST-011]
-supersedes: null
----
++++
+id = "RST-013"
+title = "Tests live in `tests/`, mirroring `src/`, as children of the module they test"
+system = "rust"
+status = "locked"
+date = 2026-10-05
+conflicts = []
+requires = ["RST-003", "RST-011"]
++++
 # RST-013 — Tests live in `tests/`, mirroring `src/`, as children of the module they test
 
 ## Decision

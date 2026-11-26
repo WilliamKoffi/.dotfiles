@@ -1,13 +1,12 @@
----
-id: STK-006
-title: "Modules never compose each other's pages"
-system: stack
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "STK-006"
+title = "Modules never compose each other's pages"
+system = "stack"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # STK-006 — Modules never compose each other's pages
 
 ## Decision

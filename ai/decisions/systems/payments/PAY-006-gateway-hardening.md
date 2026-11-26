@@ -1,13 +1,12 @@
----
-id: PAY-006
-title: "Gateway calls fail closed"
-system: payments
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [PAY-001, PAY-003]
-supersedes: null
----
++++
+id = "PAY-006"
+title = "Gateway calls fail closed"
+system = "payments"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["PAY-001", "PAY-003"]
++++
 # PAY-006 — Gateway calls fail closed
 
 ## Decision

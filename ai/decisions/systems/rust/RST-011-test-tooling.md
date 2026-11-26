@@ -1,13 +1,12 @@
----
-id: RST-011
-title: "Tests run with nextest, properties with proptest"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RST-011"
+title = "Tests run with nextest, properties with proptest"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # RST-011 — Tests run with nextest, properties with proptest
 
 ## Decision

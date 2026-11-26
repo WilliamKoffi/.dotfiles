@@ -1,13 +1,12 @@
----
-id: OPS-004
-title: "Logs go to stderr or daily files, chosen by config"
-system: ops
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "OPS-004"
+title = "Logs go to stderr or daily files, chosen by config"
+system = "ops"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # OPS-004 — Logs go to stderr or daily files, chosen by config
 
 ## Decision

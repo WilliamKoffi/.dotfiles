@@ -1,13 +1,12 @@
----
-id: COM-015
-title: "A receipt at placement, a confirmation with the invoice at payment"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [COM-014, DB-004]
-supersedes: null
----
++++
+id = "COM-015"
+title = "A receipt at placement, a confirmation with the invoice at payment"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["COM-014", "DB-004"]
++++
 # COM-015 — A receipt at placement, a confirmation with the invoice at payment
 
 ## Decision

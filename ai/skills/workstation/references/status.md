@@ -4,11 +4,11 @@ Cheap, read-only. Answers: what can be worked on, what is stuck, what is owed.
 
 ```bash
 for d in tasks/*/; do printf '%s %s\n' "${d#tasks/}" "$(ls "$d" | wc -l)"; done
-rg -il 'status:.*\bopen\b' findings/ | grep -v TEMPLATE      # the template's own status syntax
-rg -n 'blocker:' tasks/blocked/ 2>/dev/null
+rg -il 'status\s*[:=].*\bopen\b' findings/ | grep -v TEMPLATE      # the template's own status syntax
+rg -n 'blocker\s*[:=]' tasks/blocked/ 2>/dev/null
 ```
 
-The status line's syntax differs per repo (`status: open` in YAML, `- **Status:** open`
+The status line's syntax differs per repo (`status = "open"` in TOML, `status: open` in older YAML repos, `- **Status:** open`
 in markdown) — read the template once and match it, rather than assuming either.
 
 Then report, in this order and no longer than a short table plus a few lines:

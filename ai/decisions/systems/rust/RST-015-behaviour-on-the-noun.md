@@ -1,13 +1,12 @@
----
-id: RST-015
-title: "Behaviour belongs to the noun it acts on"
-system: rust
-status: locked
-date: 2026-10-05
-conflicts: []
-requires: [RST-006]
-supersedes: null
----
++++
+id = "RST-015"
+title = "Behaviour belongs to the noun it acts on"
+system = "rust"
+status = "locked"
+date = 2026-10-05
+conflicts = []
+requires = ["RST-006"]
++++
 # RST-015 — Behaviour belongs to the noun it acts on
 
 ## Decision

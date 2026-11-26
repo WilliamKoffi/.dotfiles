@@ -1,13 +1,12 @@
----
-id: NXT-001
-title: "Nuxt renders on the server (SSR)"
-system: ts/nuxt
-status: locked
-date: 2026-09-27
-conflicts: [NXT-002]
-requires: []
-supersedes: null
----
++++
+id = "NXT-001"
+title = "Nuxt renders on the server (SSR)"
+system = "ts/nuxt"
+status = "locked"
+date = 2026-09-27
+conflicts = ["NXT-002"]
+requires = []
++++
 # NXT-001 — Nuxt renders on the server (SSR)
 
 ## Decision

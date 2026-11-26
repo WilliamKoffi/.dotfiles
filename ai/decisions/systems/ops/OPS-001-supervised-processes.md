@@ -1,13 +1,12 @@
----
-id: OPS-001
-title: "Every process is supervised behind one TLS proxy"
-system: ops
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "OPS-001"
+title = "Every process is supervised behind one TLS proxy"
+system = "ops"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # OPS-001 — Every process is supervised behind one TLS proxy
 
 ## Decision

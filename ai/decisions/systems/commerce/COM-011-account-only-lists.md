@@ -1,13 +1,12 @@
----
-id: COM-011
-title: "Wishlist and comparison are stored only for accounts"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "COM-011"
+title = "Wishlist and comparison are stored only for accounts"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # COM-011 — Wishlist and comparison are stored only for accounts
 
 ## Decision

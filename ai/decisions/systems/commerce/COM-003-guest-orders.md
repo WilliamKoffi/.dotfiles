@@ -1,13 +1,12 @@
----
-id: COM-003
-title: "A guest order is a normal order"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "COM-003"
+title = "A guest order is a normal order"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # COM-003 — A guest order is a normal order
 
 ## Decision

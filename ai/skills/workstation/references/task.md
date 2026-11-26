@@ -25,7 +25,7 @@ Never merge two roles into one task to make it visible.
 
 ## 2. Fill every field of the template
 
-Read `tasks/TEMPLATE.yaml` and fill **all** of its fields — an empty field that the
+Read `tasks/TEMPLATE.toml` (or `.yaml` in an older repo, SKILL §1) and fill **all** of its fields — an empty field that the
 template declares is an unfinished task.
 
 | Field | How to fill it |

@@ -1,13 +1,12 @@
----
-id: PAY-003
-title: "Webhooks are stored raw first, upserted on gateway and reference"
-system: payments
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [PAY-001]
-supersedes: null
----
++++
+id = "PAY-003"
+title = "Webhooks are stored raw first, upserted on gateway and reference"
+system = "payments"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["PAY-001"]
++++
 # PAY-003 — Webhooks are stored raw first, upserted on gateway and reference
 
 ## Decision

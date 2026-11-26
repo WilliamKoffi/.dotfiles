@@ -1,13 +1,12 @@
----
-id: LRV-006
-title: "One authority says who is an admin"
-system: php/laravel
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LRV-006"
+title = "One authority says who is an admin"
+system = "php/laravel"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # LRV-006 — One authority says who is an admin
 
 ## Decision

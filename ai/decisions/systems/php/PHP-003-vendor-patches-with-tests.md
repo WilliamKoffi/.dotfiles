@@ -1,13 +1,12 @@
----
-id: PHP-003
-title: "A vendor patch ships with its tests"
-system: php
-status: locked
-date: 2026-09-28
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "PHP-003"
+title = "A vendor patch ships with its tests"
+system = "php"
+status = "locked"
+date = 2026-09-28
+conflicts = []
+requires = []
++++
 # PHP-003 — A vendor patch ships with its tests
 
 ## Decision

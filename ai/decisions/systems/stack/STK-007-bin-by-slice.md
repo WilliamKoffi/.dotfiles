@@ -1,13 +1,12 @@
----
-id: STK-007
-title: "Scripts live in `bin/<slice>/<word>.sh`"
-system: stack
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "STK-007"
+title = "Scripts live in `bin/<slice>/<word>.sh`"
+system = "stack"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # STK-007 — Scripts live in `bin/<slice>/<word>.sh`
 
 ## Decision

@@ -27,7 +27,7 @@ AGENTS.md                      # entry point: read order, workflow, owner table.
 CLAUDE.md / GEMINI.md          # one line each: follow AGENTS.md
 tasks/
   README.md                    # lifecycle, format rules, report shape
-  TEMPLATE.yaml
+  TEMPLATE.toml
   {backlog,ready,running,blocked,completed,failed}/.gitkeep
 agents/
   README.md                    # role table + the contract every AGENT.md follows
@@ -52,7 +52,7 @@ table naming the owner of each kind of fact. Everything else links to its owner.
 Input · Output · Validation. The Validation block holds commands that actually exist
 in this repo — verify each one runs before writing it down.
 
-**tasks/TEMPLATE.yaml**: id, title, role, status, depends_on, knowledge, scope,
+**tasks/TEMPLATE.toml**: id, title, role, status, depends_on, knowledge, scope,
 forbidden, steps, done_when, source, an optional `slice`, and an empty `report`
 (files_changed, commands_run, unresolved, blocker). Drop a field only if this repo truly has no use
 for it; adding one is fine.

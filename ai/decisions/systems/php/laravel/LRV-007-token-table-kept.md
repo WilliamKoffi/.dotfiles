@@ -1,13 +1,12 @@
----
-id: LRV-007
-title: "The personal access token table is kept for future clients"
-system: php/laravel
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [AUTH-001]
-supersedes: null
----
++++
+id = "LRV-007"
+title = "The personal access token table is kept for future clients"
+system = "php/laravel"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["AUTH-001"]
++++
 # LRV-007 — The personal access token table is kept for future clients
 
 ## Decision

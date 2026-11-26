@@ -1,13 +1,12 @@
----
-id: COM-006
-title: "At most one draft order per cart; old drafts are pruned"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [COM-005]
-supersedes: null
----
++++
+id = "COM-006"
+title = "At most one draft order per cart; old drafts are pruned"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["COM-005"]
++++
 # COM-006 — At most one draft order per cart; old drafts are pruned
 
 ## Decision

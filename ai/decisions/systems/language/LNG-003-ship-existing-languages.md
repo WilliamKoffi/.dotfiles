@@ -1,13 +1,12 @@
----
-id: LNG-003
-title: "Ship only the languages the content exists in"
-system: language
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LNG-003"
+title = "Ship only the languages the content exists in"
+system = "language"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # LNG-003 — Ship only the languages the content exists in
 
 ## Decision

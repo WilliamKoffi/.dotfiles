@@ -1,13 +1,12 @@
----
-id: MKT-003
-title: "Email goes through the mailer; marketing has its own sender"
-system: marketing
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [MKT-002]
-supersedes: null
----
++++
+id = "MKT-003"
+title = "Email goes through the mailer; marketing has its own sender"
+system = "marketing"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["MKT-002"]
++++
 # MKT-003 — Email goes through the mailer; marketing has its own sender
 
 ## Decision

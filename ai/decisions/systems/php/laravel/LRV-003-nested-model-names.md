@@ -1,13 +1,12 @@
----
-id: LRV-003
-title: "Aggregate children are nested under their owner"
-system: php/laravel
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LRV-003"
+title = "Aggregate children are nested under their owner"
+system = "php/laravel"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # LRV-003 — Aggregate children are nested under their owner
 
 ## Decision

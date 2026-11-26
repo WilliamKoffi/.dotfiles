@@ -1,13 +1,12 @@
----
-id: PAY-004
-title: "A scheduled command reconciles pending payments"
-system: payments
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [PAY-001]
-supersedes: null
----
++++
+id = "PAY-004"
+title = "A scheduled command reconciles pending payments"
+system = "payments"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["PAY-001"]
++++
 # PAY-004 — A scheduled command reconciles pending payments
 
 ## Decision

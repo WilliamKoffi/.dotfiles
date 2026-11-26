@@ -1,13 +1,12 @@
----
-id: DB-002
-title: "Nullable *_at timestamps over booleans"
-system: database
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "DB-002"
+title = "Nullable *_at timestamps over booleans"
+system = "database"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # DB-002 — Nullable *_at timestamps over booleans
 
 ## Decision

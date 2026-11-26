@@ -1,13 +1,12 @@
----
-id: COM-007
-title: "Stock is taken at placement and returned only by cancel"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "COM-007"
+title = "Stock is taken at placement and returned only by cancel"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # COM-007 — Stock is taken at placement and returned only by cancel
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: LNG-002
-title: "Data keys are snake_case end to end"
-system: language
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LNG-002"
+title = "Data keys are snake_case end to end"
+system = "language"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # LNG-002 — Data keys are snake_case end to end
 
 ## Decision

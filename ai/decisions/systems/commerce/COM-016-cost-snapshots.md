@@ -1,13 +1,12 @@
----
-id: COM-016
-title: "Order lines snapshot the unit cost; reports count paid orders only"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "COM-016"
+title = "Order lines snapshot the unit cost; reports count paid orders only"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # COM-016 — Order lines snapshot the unit cost; reports count paid orders only
 
 ## Decision

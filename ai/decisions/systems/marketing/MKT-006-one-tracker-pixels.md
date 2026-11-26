@@ -1,13 +1,12 @@
----
-id: MKT-006
-title: "Ad pixels go through one tracker, set in the admin, after consent"
-system: marketing
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [DB-004]
-supersedes: null
----
++++
+id = "MKT-006"
+title = "Ad pixels go through one tracker, set in the admin, after consent"
+system = "marketing"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["DB-004"]
++++
 # MKT-006 — Ad pixels go through one tracker, set in the admin, after consent
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: LNG-001
-title: "English everywhere except text the customer reads, in French"
-system: language
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LNG-001"
+title = "English everywhere except text the customer reads, in French"
+system = "language"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # LNG-001 — English everywhere except text the customer reads, in French
 
 ## Decision

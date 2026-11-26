@@ -1,13 +1,12 @@
----
-id: RST-006
-title: "Names are one English word; a domain noun is a folder"
-system: rust
-status: locked
-date: 2026-10-05
-conflicts: []
-requires: [LNG-004]
-supersedes: null
----
++++
+id = "RST-006"
+title = "Names are one English word; a domain noun is a folder"
+system = "rust"
+status = "locked"
+date = 2026-10-05
+conflicts = []
+requires = ["LNG-004"]
++++
 # RST-006 — Names are one English word; a domain noun is a folder
 
 ## Decision

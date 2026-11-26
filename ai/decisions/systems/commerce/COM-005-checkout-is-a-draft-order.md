@@ -1,13 +1,12 @@
----
-id: COM-005
-title: "Checkout is a draft order"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [COM-003]
-supersedes: null
----
++++
+id = "COM-005"
+title = "Checkout is a draft order"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["COM-003"]
++++
 # COM-005 — Checkout is a draft order
 
 ## Decision

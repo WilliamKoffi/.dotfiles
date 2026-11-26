@@ -1,13 +1,12 @@
----
-id: RST-010
-title: "Generated code lives in its own crate"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RST-010"
+title = "Generated code lives in its own crate"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # RST-010 — Generated code lives in its own crate
 
 ## Decision

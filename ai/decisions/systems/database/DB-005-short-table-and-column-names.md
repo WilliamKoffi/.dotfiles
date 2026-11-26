@@ -1,13 +1,12 @@
----
-id: DB-005
-title: "Table and column names are the shortest clear noun"
-system: database
-status: locked
-date: 2026-09-28
-conflicts: []
-requires: [LNG-002]
-supersedes: null
----
++++
+id = "DB-005"
+title = "Table and column names are the shortest clear noun"
+system = "database"
+status = "locked"
+date = 2026-09-28
+conflicts = []
+requires = ["LNG-002"]
++++
 # DB-005 — Table and column names are the shortest clear noun
 
 ## Decision

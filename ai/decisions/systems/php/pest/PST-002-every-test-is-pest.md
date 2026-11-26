@@ -1,13 +1,12 @@
----
-id: PST-002
-title: "Every test is written in Pest; no PHPUnit test class is left"
-system: php/pest
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "PST-002"
+title = "Every test is written in Pest; no PHPUnit test class is left"
+system = "php/pest"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = []
++++
 # PST-002 — Every test is written in Pest; no PHPUnit test class is left
 
 ## Decision

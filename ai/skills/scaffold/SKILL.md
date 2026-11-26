@@ -52,8 +52,8 @@ python3 $D write <stack> <ID,ID,...> <target>
 ```
 
 `write` refuses an id not offered for the stack, numbers the files `001…` in the order of
-`offer`, writes the register `docs/decisions/README.md`, and `decisions.lock` (stack, base
-commit, local number → id). Each file's `Source:` is `ai/decisions <ID>@<commit>`.
+`offer`, writes the register `docs/decisions/README.md`, and `decisions.lock` in TOML (stack, base
+commit, local number → id). A project with an older YAML `decisions.lock` keeps it; nothing reads it back. Each file's `Source:` is `ai/decisions <ID>@<commit>`.
 
 Base commit reads `uncommitted` → tell the user the base has uncommitted changes and the lock
 cannot be traced back until they commit `~/.dotfiles`.

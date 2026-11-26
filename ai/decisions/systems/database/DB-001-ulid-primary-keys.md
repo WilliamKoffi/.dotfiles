@@ -1,13 +1,12 @@
----
-id: DB-001
-title: "ULID primary keys"
-system: database
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "DB-001"
+title = "ULID primary keys"
+system = "database"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # DB-001 — ULID primary keys
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: AGT-003
-title: "Work is tracked as files in tasks/, problems in findings/"
-system: agents
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [AGT-002]
-supersedes: null
----
++++
+id = "AGT-003"
+title = "Work is tracked as files in tasks/, problems in findings/"
+system = "agents"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["AGT-002"]
++++
 # AGT-003 — Work is tracked as files in tasks/, problems in findings/
 
 ## Decision

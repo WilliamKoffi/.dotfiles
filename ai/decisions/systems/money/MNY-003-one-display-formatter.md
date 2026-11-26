@@ -1,13 +1,12 @@
----
-id: MNY-003
-title: "Amounts are displayed through one shared formatter"
-system: money
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [MNY-001]
-supersedes: null
----
++++
+id = "MNY-003"
+title = "Amounts are displayed through one shared formatter"
+system = "money"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["MNY-001"]
++++
 # MNY-003 — Amounts are displayed through one shared formatter
 
 ## Decision

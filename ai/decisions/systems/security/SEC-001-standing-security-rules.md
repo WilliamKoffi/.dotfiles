@@ -1,13 +1,12 @@
----
-id: SEC-001
-title: "Standing security rules"
-system: security
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "SEC-001"
+title = "Standing security rules"
+system = "security"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # SEC-001 — Standing security rules
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: PHP-002
-title: "Classes listed as data are written fully qualified"
-system: php
-status: locked
-date: 2026-09-28
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "PHP-002"
+title = "Classes listed as data are written fully qualified"
+system = "php"
+status = "locked"
+date = 2026-09-28
+conflicts = []
+requires = []
++++
 # PHP-002 — Classes listed as data are written fully qualified
 
 ## Decision

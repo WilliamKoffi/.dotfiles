@@ -1,13 +1,12 @@
----
-id: COM-004
-title: "The public order lookup returns minimal personal data"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "COM-004"
+title = "The public order lookup returns minimal personal data"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # COM-004 — The public order lookup returns minimal personal data
 
 ## Decision

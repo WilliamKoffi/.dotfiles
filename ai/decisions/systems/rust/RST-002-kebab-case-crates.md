@@ -1,13 +1,12 @@
----
-id: RST-002
-title: "Crate packages and folders are kebab-case"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RST-002"
+title = "Crate packages and folders are kebab-case"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # RST-002 — Crate packages and folders are kebab-case
 
 ## Decision

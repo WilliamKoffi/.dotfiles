@@ -1,13 +1,12 @@
----
-id: AGT-005
-title: "Rust gets a language folder and three framework folders"
-system: agents
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "AGT-005"
+title = "Rust gets a language folder and three framework folders"
+system = "agents"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # AGT-005 — Rust gets a language folder and three framework folders
 
 ## Decision

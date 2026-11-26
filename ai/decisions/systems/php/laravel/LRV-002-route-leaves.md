@@ -1,13 +1,12 @@
----
-id: LRV-002
-title: "Route leaves per module; middleware only in the index"
-system: php/laravel
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LRV-002"
+title = "Route leaves per module; middleware only in the index"
+system = "php/laravel"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # LRV-002 — Route leaves per module; middleware only in the index
 
 ## Decision

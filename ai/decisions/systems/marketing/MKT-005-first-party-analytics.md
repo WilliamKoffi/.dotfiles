@@ -1,13 +1,12 @@
----
-id: MKT-005
-title: "Visitor statistics are first-party and consent-gated"
-system: marketing
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "MKT-005"
+title = "Visitor statistics are first-party and consent-gated"
+system = "marketing"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # MKT-005 — Visitor statistics are first-party and consent-gated
 
 ## Decision

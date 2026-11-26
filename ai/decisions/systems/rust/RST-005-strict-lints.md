@@ -1,13 +1,12 @@
----
-id: RST-005
-title: "Strict workspace lints, warnings fail"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RST-005"
+title = "Strict workspace lints, warnings fail"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # RST-005 — Strict workspace lints, warnings fail
 
 ## Decision

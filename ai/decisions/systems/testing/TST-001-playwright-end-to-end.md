@@ -1,13 +1,12 @@
----
-id: TST-001
-title: "Playwright runs the end-to-end tests"
-system: testing
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "TST-001"
+title = "Playwright runs the end-to-end tests"
+system = "testing"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # TST-001 — Playwright runs the end-to-end tests
 
 ## Decision

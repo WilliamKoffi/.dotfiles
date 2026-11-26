@@ -1,13 +1,12 @@
----
-id: AGT-006
-title: "TypeScript gains Solid and React folders, each with its query folder"
-system: agents
-status: proposed
-date: 2026-10-07
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "AGT-006"
+title = "TypeScript gains Solid and React folders, each with its query folder"
+system = "agents"
+status = "proposed"
+date = 2026-10-07
+conflicts = []
+requires = []
++++
 # AGT-006 — TypeScript gains Solid and React folders, each with its query folder
 
 ## Decision

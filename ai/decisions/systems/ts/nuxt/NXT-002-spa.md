@@ -1,13 +1,12 @@
----
-id: NXT-002
-title: "Nuxt renders in the browser only (SPA)"
-system: ts/nuxt
-status: locked
-date: 2026-09-27
-conflicts: [NXT-001]
-requires: []
-supersedes: null
----
++++
+id = "NXT-002"
+title = "Nuxt renders in the browser only (SPA)"
+system = "ts/nuxt"
+status = "locked"
+date = 2026-09-27
+conflicts = ["NXT-001"]
+requires = []
++++
 # NXT-002 — Nuxt renders in the browser only (SPA)
 
 ## Decision

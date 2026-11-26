@@ -1,13 +1,12 @@
----
-id: COM-013
-title: "One module owns stock, and every change is a movement"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "COM-013"
+title = "One module owns stock, and every change is a movement"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # COM-013 — One module owns stock, and every change is a movement
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: COM-012
-title: "Returns are their own module, with manual gateway refunds"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [COM-013]
-supersedes: null
----
++++
+id = "COM-012"
+title = "Returns are their own module, with manual gateway refunds"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["COM-013"]
++++
 # COM-012 — Returns are their own module, with manual gateway refunds
 
 ## Decision

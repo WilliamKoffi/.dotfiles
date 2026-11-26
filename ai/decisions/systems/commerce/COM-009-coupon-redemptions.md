@@ -1,13 +1,12 @@
----
-id: COM-009
-title: "Coupon usage is counted from redemptions"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [COM-001]
-supersedes: null
----
++++
+id = "COM-009"
+title = "Coupon usage is counted from redemptions"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["COM-001"]
++++
 # COM-009 — Coupon usage is counted from redemptions
 
 ## Decision

@@ -7,7 +7,7 @@ Output: the change, a filled `report`, the task in `completed/`, `blocked/` or
 ## 1. Take it
 
 ```bash
-cat tasks/ready/TASK-NNN.yaml
+cat tasks/ready/TASK-NNN.*
 ls tasks/completed/ | grep -E 'TASK-(…)'      # every depends_on id, one by one
 ```
 
@@ -18,7 +18,7 @@ ls tasks/completed/ | grep -E 'TASK-(…)'      # every depends_on id, one by on
   `knowledge` and say you did, or send it back to `backlog/`.
 
 ```bash
-git mv tasks/ready/TASK-NNN.yaml tasks/running/
+git mv tasks/ready/TASK-NNN.* tasks/running/
 # set status: running in the file
 ```
 
@@ -64,7 +64,7 @@ Fill every list in `report`:
 ## 5. Close
 
 ```bash
-git mv tasks/running/TASK-NNN.yaml tasks/completed/    # or blocked/ or failed/
+git mv tasks/running/TASK-NNN.* tasks/completed/    # or blocked/ or failed/
 # set status to match the folder
 git add -A && git commit -m "TASK-NNN: <title>"        # the repo's own convention
 ```

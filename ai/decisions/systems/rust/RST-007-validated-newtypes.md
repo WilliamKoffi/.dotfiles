@@ -1,13 +1,12 @@
----
-id: RST-007
-title: "Domain values are validated newtypes"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RST-007"
+title = "Domain values are validated newtypes"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # RST-007 — Domain values are validated newtypes
 
 ## Decision

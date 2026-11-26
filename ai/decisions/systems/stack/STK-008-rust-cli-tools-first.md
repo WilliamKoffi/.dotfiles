@@ -1,13 +1,12 @@
----
-id: STK-008
-title: "Shell work uses the Rust CLI alternatives first"
-system: stack
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "STK-008"
+title = "Shell work uses the Rust CLI alternatives first"
+system = "stack"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = []
++++
 # STK-008 — Shell work uses the Rust CLI alternatives first
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: AGT-004
-title: "Each phase ends with a blocking gate"
-system: agents
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "AGT-004"
+title = "Each phase ends with a blocking gate"
+system = "agents"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # AGT-004 — Each phase ends with a blocking gate
 
 ## Decision

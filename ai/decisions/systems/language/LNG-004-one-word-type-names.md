@@ -1,13 +1,12 @@
----
-id: LNG-004
-title: "Models and enums are named in one word"
-system: language
-status: locked
-date: 2026-09-28
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LNG-004"
+title = "Models and enums are named in one word"
+system = "language"
+status = "locked"
+date = 2026-09-28
+conflicts = []
+requires = []
++++
 # LNG-004 — Models and enums are named in one word
 
 ## Decision

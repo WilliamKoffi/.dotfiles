@@ -1,13 +1,12 @@
----
-id: TST-002
-title: "Browser checks run through the Playwright MCP, driven the way a person uses the app"
-system: testing
-status: locked
-date: 2026-10-07
-conflicts: [TST-001]
-requires: []
-supersedes: null
----
++++
+id = "TST-002"
+title = "Browser checks run through the Playwright MCP, driven the way a person uses the app"
+system = "testing"
+status = "locked"
+date = 2026-10-07
+conflicts = ["TST-001"]
+requires = []
++++
 # TST-002 — Browser checks run through the Playwright MCP, driven the way a person uses the app
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: STK-005
-title: "Storefront and admin styling never mix"
-system: stack
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "STK-005"
+title = "Storefront and admin styling never mix"
+system = "stack"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # STK-005 — Storefront and admin styling never mix
 
 ## Decision

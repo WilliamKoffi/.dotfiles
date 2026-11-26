@@ -1,13 +1,12 @@
----
-id: PST-001
-title: "Pest tests in tests/feature and tests/unit, named *.test.php"
-system: php/pest
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "PST-001"
+title = "Pest tests in tests/feature and tests/unit, named *.test.php"
+system = "php/pest"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # PST-001 — Pest tests in tests/feature and tests/unit, named *.test.php
 
 ## Decision

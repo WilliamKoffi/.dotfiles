@@ -1,13 +1,12 @@
----
-id: LRV-001
-title: "Slicing is scoped to the layer"
-system: php/laravel
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LRV-001"
+title = "Slicing is scoped to the layer"
+system = "php/laravel"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # LRV-001 — Slicing is scoped to the layer
 
 ## Decision

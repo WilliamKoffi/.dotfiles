@@ -1,13 +1,12 @@
----
-id: SQX-001
-title: "SQL is written raw and checked at compile time"
-system: rust/sqlx
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "SQX-001"
+title = "SQL is written raw and checked at compile time"
+system = "rust/sqlx"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # SQX-001 — SQL is written raw and checked at compile time
 
 ## Decision

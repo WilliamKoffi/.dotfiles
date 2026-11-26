@@ -1,13 +1,12 @@
----
-id: STK-004
-title: "Code is organised as vertical feature slices"
-system: stack
-status: proposed
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "STK-004"
+title = "Code is organised as vertical feature slices"
+system = "stack"
+status = "proposed"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # STK-004 — Code is organised as vertical feature slices
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: AGT-008
-title: "`todo.md` is the intake register; a task ticks its line when it completes"
-system: agents
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: [AGT-003]
-supersedes: null
----
++++
+id = "AGT-008"
+title = "`todo.md` is the intake register; a task ticks its line when it completes"
+system = "agents"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = ["AGT-003"]
++++
 # AGT-008 — `todo.md` is the intake register; a task ticks its line when it completes
 
 ## Decision

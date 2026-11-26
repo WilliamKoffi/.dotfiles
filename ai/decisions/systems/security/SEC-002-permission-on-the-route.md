@@ -1,13 +1,12 @@
----
-id: SEC-002
-title: "A permission is declared on the route and checked before the handler runs"
-system: security
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "SEC-002"
+title = "A permission is declared on the route and checked before the handler runs"
+system = "security"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = []
++++
 # SEC-002 — A permission is declared on the route and checked before the handler runs
 
 ## Decision

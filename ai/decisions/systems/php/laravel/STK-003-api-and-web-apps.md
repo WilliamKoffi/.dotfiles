@@ -1,13 +1,12 @@
----
-id: STK-003
-title: "Two applications: Laravel api/, Nuxt web/"
-system: php/laravel
-status: retired
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "STK-003"
+title = "Two applications: Laravel api/, Nuxt web/"
+system = "php/laravel"
+status = "retired"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # STK-003 — Two applications: Laravel api/, Nuxt web/
 
 ## Decision

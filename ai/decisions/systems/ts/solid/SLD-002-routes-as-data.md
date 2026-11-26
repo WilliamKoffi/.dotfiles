@@ -1,13 +1,12 @@
----
-id: SLD-002
-title: "A slice declares its routes as data; the shell collects them"
-system: ts/solid
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: [STK-004]
-supersedes: null
----
++++
+id = "SLD-002"
+title = "A slice declares its routes as data; the shell collects them"
+system = "ts/solid"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = ["STK-004"]
++++
 # SLD-002 — A slice declares its routes as data; the shell collects them
 
 ## Decision

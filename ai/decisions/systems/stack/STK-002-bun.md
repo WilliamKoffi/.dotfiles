@@ -1,13 +1,12 @@
----
-id: STK-002
-title: "Bun is the package manager and script runner"
-system: stack
-status: locked
-date: 2026-09-27
-conflicts: [STK-001]
-requires: []
-supersedes: null
----
++++
+id = "STK-002"
+title = "Bun is the package manager and script runner"
+system = "stack"
+status = "locked"
+date = 2026-09-27
+conflicts = ["STK-001"]
+requires = []
++++
 # STK-002 — Bun is the package manager and script runner
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: SQY-001
-title: "The schema is written in Rust and emitted as committed SQL"
-system: rust/sea-query
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "SQY-001"
+title = "The schema is written in Rust and emitted as committed SQL"
+system = "rust/sea-query"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # SQY-001 — The schema is written in Rust and emitted as committed SQL
 
 ## Decision

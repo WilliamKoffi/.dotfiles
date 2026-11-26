@@ -1,13 +1,12 @@
----
-id: RQY-001
-title: "A query and a mutation are read through the same `State` shape"
-system: ts/react-query
-status: proposed
-date: 2026-10-07
-conflicts: []
-requires: [RCT-001]
-supersedes: null
----
++++
+id = "RQY-001"
+title = "A query and a mutation are read through the same `State` shape"
+system = "ts/react-query"
+status = "proposed"
+date = 2026-10-07
+conflicts = []
+requires = ["RCT-001"]
++++
 # RQY-001 — A query and a mutation are read through the same `State` shape
 
 ## Decision

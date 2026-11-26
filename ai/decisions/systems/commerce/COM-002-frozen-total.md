@@ -1,13 +1,12 @@
----
-id: COM-002
-title: "The order total is fixed at placement and never edited once paid"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [COM-001]
-supersedes: null
----
++++
+id = "COM-002"
+title = "The order total is fixed at placement and never edited once paid"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["COM-001"]
++++
 # COM-002 — The order total is fixed at placement and never edited once paid
 
 ## Decision

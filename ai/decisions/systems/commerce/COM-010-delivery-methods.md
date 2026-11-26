@@ -1,13 +1,12 @@
----
-id: COM-010
-title: "Delivery methods are a table; price and carrier cost stay apart"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [COM-001]
-supersedes: null
----
++++
+id = "COM-010"
+title = "Delivery methods are a table; price and carrier cost stay apart"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["COM-001"]
++++
 # COM-010 — Delivery methods are a table; price and carrier cost stay apart
 
 ## Decision

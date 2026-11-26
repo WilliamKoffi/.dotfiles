@@ -1,13 +1,12 @@
----
-id: PHP-004
-title: "Arguments are always passed by name"
-system: php
-status: locked
-date: 2026-09-28
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "PHP-004"
+title = "Arguments are always passed by name"
+system = "php"
+status = "locked"
+date = 2026-09-28
+conflicts = []
+requires = []
++++
 # PHP-004 — Arguments are always passed by name
 
 ## Decision

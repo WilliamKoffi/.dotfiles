@@ -1,13 +1,12 @@
----
-id: PAY-005
-title: "One payment per order, one attempt per try"
-system: payments
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [PAY-001]
-supersedes: null
----
++++
+id = "PAY-005"
+title = "One payment per order, one attempt per try"
+system = "payments"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["PAY-001"]
++++
 # PAY-005 — One payment per order, one attempt per try
 
 ## Decision

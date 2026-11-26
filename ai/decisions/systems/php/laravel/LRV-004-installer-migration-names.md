@@ -1,13 +1,12 @@
----
-id: LRV-004
-title: "Framework migrations keep their installer filenames"
-system: php/laravel
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LRV-004"
+title = "Framework migrations keep their installer filenames"
+system = "php/laravel"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # LRV-004 — Framework migrations keep their installer filenames
 
 ## Decision

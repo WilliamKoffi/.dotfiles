@@ -1,13 +1,12 @@
----
-id: RST-012
-title: "Builds stay fast through the slice loop and two profile settings"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: [RST-001]
-supersedes: null
----
++++
+id = "RST-012"
+title = "Builds stay fast through the slice loop and two profile settings"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = ["RST-001"]
++++
 # RST-012 — Builds stay fast through the slice loop and two profile settings
 
 ## Decision

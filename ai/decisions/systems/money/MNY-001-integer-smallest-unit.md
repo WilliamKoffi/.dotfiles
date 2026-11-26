@@ -1,13 +1,12 @@
----
-id: MNY-001
-title: "Money is an unsigned integer in the currency's smallest unit"
-system: money
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "MNY-001"
+title = "Money is an unsigned integer in the currency's smallest unit"
+system = "money"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # MNY-001 — Money is an unsigned integer in the currency's smallest unit
 
 ## Decision

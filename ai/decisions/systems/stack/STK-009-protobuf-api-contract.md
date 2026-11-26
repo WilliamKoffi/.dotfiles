@@ -1,13 +1,12 @@
----
-id: STK-009
-title: "The API contract is written in `.proto`; the client picks JSON or binary by `Accept`"
-system: stack
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: [LNG-002]
-supersedes: null
----
++++
+id = "STK-009"
+title = "The API contract is written in `.proto`; the client picks JSON or binary by `Accept`"
+system = "stack"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = ["LNG-002"]
++++
 # STK-009 — The API contract is written in `.proto`; the client picks JSON or binary by `Accept`
 
 ## Decision

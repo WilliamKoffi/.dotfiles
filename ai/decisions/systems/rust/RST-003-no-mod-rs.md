@@ -1,13 +1,12 @@
----
-id: RST-003
-title: "A module is `name.rs` beside `name/`, never `mod.rs`"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RST-003"
+title = "A module is `name.rs` beside `name/`, never `mod.rs`"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # RST-003 — A module is `name.rs` beside `name/`, never `mod.rs`
 
 ## Decision

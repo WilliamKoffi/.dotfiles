@@ -1,13 +1,12 @@
----
-id: AGT-007
-title: "A port runs beside a frozen legacy copy, slice by slice, then switches at once"
-system: agents
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: [STK-004]
-supersedes: null
----
++++
+id = "AGT-007"
+title = "A port runs beside a frozen legacy copy, slice by slice, then switches at once"
+system = "agents"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = ["STK-004"]
++++
 # AGT-007 — A port runs beside a frozen legacy copy, slice by slice, then switches at once
 
 ## Decision

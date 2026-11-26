@@ -1,13 +1,12 @@
----
-id: RST-001
-title: "A workspace with one crate per feature slice"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: [STK-004]
-supersedes: null
----
++++
+id = "RST-001"
+title = "A workspace with one crate per feature slice"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = ["STK-004"]
++++
 # RST-001 — A workspace with one crate per feature slice
 
 ## Decision

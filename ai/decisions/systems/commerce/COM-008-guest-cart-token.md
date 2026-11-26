@@ -1,13 +1,12 @@
----
-id: COM-008
-title: "A guest cart is keyed by a token, not the session"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "COM-008"
+title = "A guest cart is keyed by a token, not the session"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # COM-008 — A guest cart is keyed by a token, not the session
 
 ## Decision

@@ -1,13 +1,13 @@
----
-id: STK-010
-title: "File size and splitting follow the grain convention"
-system: stack
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: []
-supersedes: RST-014
----
++++
+id = "STK-010"
+title = "File size and splitting follow the grain convention"
+system = "stack"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = []
+supersedes = "RST-014"
++++
 # STK-010 — File size and splitting follow the grain convention
 
 ## Decision

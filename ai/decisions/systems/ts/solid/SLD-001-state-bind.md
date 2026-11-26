@@ -1,13 +1,12 @@
----
-id: SLD-001
-title: "Solid state is read and written through `State.bind`"
-system: ts/solid
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "SLD-001"
+title = "Solid state is read and written through `State.bind`"
+system = "ts/solid"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = []
++++
 # SLD-001 — Solid state is read and written through `State.bind`
 
 ## Decision

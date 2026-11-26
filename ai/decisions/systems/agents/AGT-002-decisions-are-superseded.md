@@ -1,13 +1,12 @@
----
-id: AGT-002
-title: "A decision is never edited, only superseded"
-system: agents
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [AGT-001]
-supersedes: null
----
++++
+id = "AGT-002"
+title = "A decision is never edited, only superseded"
+system = "agents"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["AGT-001"]
++++
 # AGT-002 — A decision is never edited, only superseded
 
 ## Decision

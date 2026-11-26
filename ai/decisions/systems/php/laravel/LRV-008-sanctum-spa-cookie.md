@@ -1,13 +1,13 @@
----
-id: LRV-008
-title: "Sanctum SPA cookie, not API tokens"
-system: php/laravel
-status: locked
-date: 2026-09-28
-conflicts: []
-requires: []
-supersedes: AUTH-001
----
++++
+id = "LRV-008"
+title = "Sanctum SPA cookie, not API tokens"
+system = "php/laravel"
+status = "locked"
+date = 2026-09-28
+conflicts = []
+requires = []
+supersedes = "AUTH-001"
++++
 # LRV-008 — Sanctum SPA cookie, not API tokens
 
 ## Decision

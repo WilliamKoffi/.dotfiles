@@ -1,13 +1,12 @@
----
-id: TSQ-001
-title: "A query and a mutation are read through the same `State` shape"
-system: ts/solid-query
-status: proposed
-date: 2026-10-07
-conflicts: []
-requires: [SLD-001]
-supersedes: null
----
++++
+id = "TSQ-001"
+title = "A query and a mutation are read through the same `State` shape"
+system = "ts/solid-query"
+status = "proposed"
+date = 2026-10-07
+conflicts = []
+requires = ["SLD-001"]
++++
 # TSQ-001 — A query and a mutation are read through the same `State` shape
 
 ## Decision

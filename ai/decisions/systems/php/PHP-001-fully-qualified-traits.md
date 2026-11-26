@@ -1,13 +1,12 @@
----
-id: PHP-001
-title: "A trait is used by its fully qualified name"
-system: php
-status: locked
-date: 2026-09-28
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "PHP-001"
+title = "A trait is used by its fully qualified name"
+system = "php"
+status = "locked"
+date = 2026-09-28
+conflicts = []
+requires = []
++++
 # PHP-001 — A trait is used by its fully qualified name
 
 ## Decision

@@ -1,13 +1,12 @@
----
-id: SUP-001
-title: "Post-sale support is its own module"
-system: support
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "SUP-001"
+title = "Post-sale support is its own module"
+system = "support"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # SUP-001 — Post-sale support is its own module
 
 ## Decision

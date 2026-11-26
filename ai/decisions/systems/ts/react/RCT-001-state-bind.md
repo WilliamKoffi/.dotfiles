@@ -1,13 +1,12 @@
----
-id: RCT-001
-title: "React state is read and written through `State.bind`"
-system: ts/react
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RCT-001"
+title = "React state is read and written through `State.bind`"
+system = "ts/react"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = []
++++
 # RCT-001 — React state is read and written through `State.bind`
 
 ## Decision

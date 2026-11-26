@@ -1,13 +1,12 @@
----
-id: COM-001
-title: "An order stores subtotal and total; every other line is an adjustment"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [MNY-002]
-supersedes: null
----
++++
+id = "COM-001"
+title = "An order stores subtotal and total; every other line is an adjustment"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["MNY-002"]
++++
 # COM-001 — An order stores subtotal and total; every other line is an adjustment
 
 ## Decision

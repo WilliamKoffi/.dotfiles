@@ -1,13 +1,12 @@
----
-id: AGT-001
-title: "One owner per fact; AGENTS.md is a map"
-system: agents
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "AGT-001"
+title = "One owner per fact; AGENTS.md is a map"
+system = "agents"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # AGT-001 — One owner per fact; AGENTS.md is a map
 
 ## Decision

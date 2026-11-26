@@ -1,13 +1,12 @@
----
-id: DB-003
-title: "SQLite in development and tests, MariaDB in production"
-system: database
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "DB-003"
+title = "SQLite in development and tests, MariaDB in production"
+system = "database"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # DB-003 — SQLite in development and tests, MariaDB in production
 
 ## Decision

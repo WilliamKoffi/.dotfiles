@@ -1,13 +1,12 @@
----
-id: RST-014
-title: "A file stays under 150 lines and splits by role"
-system: rust
-status: superseded by STK-010
-date: 2026-10-05
-conflicts: []
-requires: [RST-001, RST-003, RST-006, RST-013]
-supersedes: null
----
++++
+id = "RST-014"
+title = "A file stays under 150 lines and splits by role"
+system = "rust"
+status = "superseded by STK-010"
+date = 2026-10-05
+conflicts = []
+requires = ["RST-001", "RST-003", "RST-006", "RST-013"]
++++
 # RST-014 — A file stays under 150 lines and splits by role
 
 ## Decision

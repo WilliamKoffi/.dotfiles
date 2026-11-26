@@ -1,13 +1,12 @@
----
-id: PAY-002
-title: "Jeko Africa is the payment gateway"
-system: payments
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [PAY-001]
-supersedes: null
----
++++
+id = "PAY-002"
+title = "Jeko Africa is the payment gateway"
+system = "payments"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["PAY-001"]
++++
 # PAY-002 — Jeko Africa is the payment gateway
 
 ## Decision

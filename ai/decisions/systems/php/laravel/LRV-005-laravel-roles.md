@@ -1,13 +1,12 @@
----
-id: LRV-005
-title: "Form Requests validate, Policies authorize, Resources serialize"
-system: php/laravel
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "LRV-005"
+title = "Form Requests validate, Policies authorize, Resources serialize"
+system = "php/laravel"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # LRV-005 — Form Requests validate, Policies authorize, Resources serialize
 
 ## Decision

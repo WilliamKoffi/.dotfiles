@@ -1,13 +1,12 @@
----
-id: OPS-002
-title: "A cheap ping and a real health check"
-system: ops
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "OPS-002"
+title = "A cheap ping and a real health check"
+system = "ops"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = []
++++
 # OPS-002 — A cheap ping and a real health check
 
 ## Decision

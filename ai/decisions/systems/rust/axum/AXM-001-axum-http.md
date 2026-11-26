@@ -1,13 +1,12 @@
----
-id: AXM-001
-title: "axum serves HTTP, with thin routes"
-system: rust/axum
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "AXM-001"
+title = "axum serves HTTP, with thin routes"
+system = "rust/axum"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # AXM-001 — axum serves HTTP, with thin routes
 
 ## Decision

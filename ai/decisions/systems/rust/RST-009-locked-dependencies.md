@@ -1,13 +1,12 @@
----
-id: RST-009
-title: "`Cargo.lock` is committed and `cargo deny` runs"
-system: rust
-status: locked
-date: 2026-10-04
-conflicts: []
-requires: []
-supersedes: null
----
++++
+id = "RST-009"
+title = "`Cargo.lock` is committed and `cargo deny` runs"
+system = "rust"
+status = "locked"
+date = 2026-10-04
+conflicts = []
+requires = []
++++
 # RST-009 — `Cargo.lock` is committed and `cargo deny` runs
 
 ## Decision

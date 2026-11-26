@@ -57,8 +57,8 @@ Systems and frameworks (closed list; adding one is a decision in `agents/`):
 
 1. **One statement per file.** A decision is taken or skipped whole. A variant (pnpm or bun)
    is two decisions that list each other in `conflicts`.
-2. **Never edited once locked.** A change is a new decision with `supersedes: <ID>`; the old
-   one gets `status: superseded by <ID>` (the only edit allowed). Fixing a typo is fine.
+2. **Never edited once locked.** A change is a new decision with `supersedes = "<ID>"`; the old
+   one gets `status = "superseded by <ID>"` (the only edit allowed). Fixing a typo is fine.
 3. **Ids never change or get reused.** `<PREFIX>-NNN`, numbered per system. A decision moved to another folder keeps its id.
 4. **Abstract, never tied to a project.** A decision states a convention in its own words:
    no project name, no local id, no `path:line` into a project. Where an idea was first met
@@ -74,16 +74,16 @@ Systems and frameworks (closed list; adding one is a decision in `agents/`):
 ## Decision file
 
 ```markdown
----
-id: MNY-001
-title: Money is an unsigned integer in the currency's smallest unit
-system: money
-status: locked            # proposed | locked | superseded by <ID> | retired
-date: 2026-09-27
-conflicts: []             # ids that cannot be taken together with this one
-requires: []              # ids that must be taken too
-supersedes: null
----
++++
+id = "MNY-001"
+title = "Money is an unsigned integer in the currency's smallest unit"
+system = "money"
+status = "locked"         # proposed | locked | superseded by <ID> | retired
+date = 2026-09-27
+conflicts = []            # ids that cannot be taken together with this one
+requires = []             # ids that must be taken too
+# supersedes = "<ID>"     # only when it replaces a decision
++++
 
 ## Decision
 ## Why

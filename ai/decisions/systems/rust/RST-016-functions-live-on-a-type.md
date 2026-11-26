@@ -1,13 +1,12 @@
----
-id: RST-016
-title: "Every function lives on a type; a namespace is a zero-sized struct"
-system: rust
-status: locked
-date: 2026-10-07
-conflicts: []
-requires: [RST-015]
-supersedes: null
----
++++
+id = "RST-016"
+title = "Every function lives on a type; a namespace is a zero-sized struct"
+system = "rust"
+status = "locked"
+date = 2026-10-07
+conflicts = []
+requires = ["RST-015"]
++++
 # RST-016 — Every function lives on a type; a namespace is a zero-sized struct
 
 ## Decision

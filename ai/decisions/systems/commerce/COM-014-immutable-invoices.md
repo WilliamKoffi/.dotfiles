@@ -1,13 +1,12 @@
----
-id: COM-014
-title: "Invoices are immutable snapshots issued once per paid order"
-system: commerce
-status: locked
-date: 2026-09-27
-conflicts: []
-requires: [COM-002, MNY-001]
-supersedes: null
----
++++
+id = "COM-014"
+title = "Invoices are immutable snapshots issued once per paid order"
+system = "commerce"
+status = "locked"
+date = 2026-09-27
+conflicts = []
+requires = ["COM-002", "MNY-001"]
++++
 # COM-014 — Invoices are immutable snapshots issued once per paid order
 
 ## Decision
