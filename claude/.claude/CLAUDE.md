@@ -23,3 +23,5 @@ Do not add a `Co-Authored-By:` trailer (or any co-author attribution) to commit
 messages or PR bodies.
 
 @~/.dotfiles/ai/delegation.md
+
+@~/.dotfiles/ai/decisions-first.md

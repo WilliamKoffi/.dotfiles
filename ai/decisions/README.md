@@ -106,6 +106,7 @@ requires = []             # ids that must be taken too
 | [LNG-002](systems/language/LNG-002-snake-case-data-keys.md) | Data keys are snake_case end to end | language | locked |
 | [LNG-003](systems/language/LNG-003-ship-existing-languages.md) | Ship only the languages the content exists in | language | locked |
 | [LNG-004](systems/language/LNG-004-one-word-type-names.md) | Models and enums are named in one word | language | locked |
+| [LNG-005](systems/language/LNG-005-constant-case-docs.md) | Files in docs/ are named in CONSTANT_CASE | language | locked |
 | [STK-001](systems/stack/STK-001-pnpm.md) | pnpm is the package manager | stack | locked |
 | [STK-002](systems/stack/STK-002-bun.md) | Bun is the package manager and script runner | stack | locked |
 | [STK-004](systems/stack/STK-004-vertical-feature-slices.md) | Code is organised as vertical feature slices | stack | proposed |

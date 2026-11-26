@@ -114,7 +114,3 @@ nixpkgs#buf
 nixpkgs#lazygit
 nixpkgs#scooter
 nixpkgs#yazi
-
-# uncategorized (new — sort me)
-nixpkgs#glow
-nixpkgs#mdcat
