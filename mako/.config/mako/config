@@ -38,3 +38,9 @@ default-timeout=3000
 border-color=#e78a8ae6
 background-color=#343947eb
 default-timeout=0
+
+# CopyQ sends "Process crashed" errors for its Wayland clipboard helpers
+# (provideSelection/provideClipboard) with no timeout; it restarts them itself.
+[app-name=CopyQ]
+ignore-timeout=1
+default-timeout=5000

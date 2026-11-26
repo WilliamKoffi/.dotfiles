@@ -67,6 +67,7 @@ window-rule {
 
 environment {
     XCURSOR_SIZE "24"
+    LANG "en_US.UTF-8"
 }
 
 spawn-sh-at-startup "waybar -c ~/.config/waybar/niri.jsonc -s ~/.config/waybar/niri.css"
