@@ -112,10 +112,11 @@ requires = []             # ids that must be taken too
 | [STK-004](systems/stack/STK-004-vertical-feature-slices.md) | Code is organised as vertical feature slices | stack | proposed |
 | [STK-005](systems/stack/STK-005-separate-app-styling.md) | Storefront and admin styling never mix | stack | locked |
 | [STK-006](systems/stack/STK-006-independent-modules.md) | Modules never compose each other's pages | stack | locked |
-| [STK-007](systems/stack/STK-007-bin-by-slice.md) | Scripts live in `bin/<slice>/<word>.sh` | stack | locked |
+| [STK-007](systems/stack/STK-007-bin-by-slice.md) | Scripts live in `bin/<slice>/<word>.sh` | stack | superseded by STK-011 |
 | [STK-008](systems/stack/STK-008-rust-cli-tools-first.md) | Shell work uses the Rust CLI alternatives first | stack | locked |
 | [STK-009](systems/stack/STK-009-protobuf-api-contract.md) | The API contract is `.proto`; the client picks JSON or binary by `Accept` | stack | locked |
 | [STK-010](systems/stack/STK-010-files-under-150-lines.md) | File size and splitting follow the grain convention | stack | locked |
+| [STK-011](systems/stack/STK-011-script-names.md) | A script is named `word.sh` or `context:name.sh`; a long script splits into a folder | stack | locked |
 | [DB-001](systems/database/DB-001-ulid-primary-keys.md) | ULID primary keys | database | locked |
 | [DB-002](systems/database/DB-002-nullable-timestamps-over-booleans.md) | Nullable *_at timestamps over booleans | database | locked |
 | [DB-003](systems/database/DB-003-sqlite-dev-mariadb-prod.md) | SQLite in development and tests, MariaDB in production | database | locked |
