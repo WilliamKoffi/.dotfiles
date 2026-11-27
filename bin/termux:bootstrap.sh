@@ -1,8 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Bootstrap ~/.dotfiles on Termux (Android). Run inside the Termux app:
-#   curl -fsSL https://raw.githubusercontent.com/WilliamKoffi/.dotfiles/main/bootstrap-termux.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/WilliamKoffi/.dotfiles/main/bin/termux:bootstrap.sh | bash
 # or, if already cloned:
-#   bash ~/.dotfiles/bootstrap-termux.sh
+#   bash ~/.dotfiles/bin/termux:bootstrap.sh
 set -e
 
 pkg update -y

@@ -31,7 +31,7 @@
         "all-outputs": true
     },
     "custom/power": {
-        "exec": "~/.dotfiles/bin/waybar/power.sh",
+        "exec": "~/.dotfiles/bin/power.sh",
         "interval": 10,
         "tooltip": false
     },
@@ -49,14 +49,14 @@
         "path": "/"
     },
     "custom/audio": {
-        "exec": "$HOME/.dotfiles/bin/waybar/audio.sh",
+        "exec": "$HOME/.dotfiles/bin/audio.sh",
         "return-type": "json",
         "interval": 2,
         "signal": 8,
         "format": "{}",
-        "on-click": "$HOME/.dotfiles/bin/waybar/audio.sh toggle",
-        "on-scroll-up": "$HOME/.dotfiles/bin/waybar/audio.sh up",
-        "on-scroll-down": "$HOME/.dotfiles/bin/waybar/audio.sh down"
+        "on-click": "$HOME/.dotfiles/bin/audio.sh toggle",
+        "on-scroll-up": "$HOME/.dotfiles/bin/audio.sh up",
+        "on-scroll-down": "$HOME/.dotfiles/bin/audio.sh down"
     },
     "tray": {
         "icon-size": 16,

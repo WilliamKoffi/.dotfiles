@@ -98,12 +98,12 @@ One directory per package, mirroring `$HOME` inside it:
 ## Termux (Android)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WilliamKoffi/.dotfiles/main/bootstrap-termux.sh | bash
+curl -fsSL https://raw.githubusercontent.com/WilliamKoffi/.dotfiles/main/bin/termux:bootstrap.sh | bash
 ```
 
 Installs the CLI-only subset via `pkg` and stows `bash bat claude gemini git nvim qwen vim zsh scripts`.
 Everything Wayland/X11 (`hyprland niri ironbar mako rofi rio swaylock waybar windsurf code zed`) and
-everything systemd/chroot-based (`hooks/`) is skipped — see `bootstrap-termux.sh` for the reasoning.
+everything systemd/chroot-based (`hooks/`) is skipped — see `bin/termux:bootstrap.sh` for the reasoning.
 
 ## Wayland compositor: niri
 
