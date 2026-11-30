@@ -138,7 +138,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             fh.write(f"{os.path.basename(out)}\t{name}\trc={meta.get('rc', '?')}\t"
                      f"sha={sha}\thost={meta.get('host', '?')}\n")
         print(f"\n### report {name} rc={meta.get('rc', '?')} sha={sha} -> {out}", flush=True)
-        sys.stdout.write(files.get("output.log", b"").decode(errors="replace")[-4000:])
+        if meta.get("enc") == "1":
+            print("(encrypted: bash open.sh <slug>)", flush=True)
+        else:
+            sys.stdout.write(files.get("output.log", b"").decode(errors="replace")[-4000:])
         sys.stdout.flush()
         return self._send(200, f"saved {os.path.basename(out)}\n")
 
