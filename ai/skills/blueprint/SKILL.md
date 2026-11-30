@@ -1,7 +1,7 @@
 ---
 name: blueprint
 description: Brainstorm a new project, or one that hasn't been designed yet, from the idea up to its business facts, domain modules, architecture, database tables and project-specific decisions. The work is drafted in a phased playground under trash/playground/<slug>_blueprint/ and, once approved, promoted into docs/domain/, docs/architecture/ and docs/decisions/. Use when the user wants to brainstorm, design, plan or bootstrap a project, asks what its decisions, modules, database or stack should look like, or wants the knowledge base written before any code.
-argument-hint: [project-slug] [one-line pitch] | load [project-slug]
+argument-hint: "[project-slug] [one-line pitch] | load [project-slug]"
 ---
 
 # blueprint

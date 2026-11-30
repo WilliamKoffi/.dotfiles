@@ -1,7 +1,7 @@
 ---
 name: scaffold
 description: Start a new project's decision register from the shared decision base in ~/.dotfiles/ai/decisions — pick the project's languages and frameworks, take or skip each decision offered for them, then write docs/decisions/ and decisions.lock into the project. Use when starting or bootstrapping a project, or when the user asks which shared decisions a project should take.
-argument-hint: [stack] [target-dir]
+argument-hint: "[stack] [target-dir]"
 disable-model-invocation: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: patine
 description: Give a project its visual theme through isolated HTML variant pages kept in a playground. With no theme, brainstorm three distinct directions fitted to the project's concept and render them side by side to pick one; with a theme (words, a palette, a URL, a screenshot, existing tokens), turn it into tokens and redesign the project unit by unit — whole pages or shared sections like the nav bar, sidebar, footer — each as an A / B / C variant page to compare and choose from. Use whenever the user wants a theme, a look and feel, a visual identity, a redesign direction, a palette or type pairing for a project, wants to compare design variants of a page or section, or asks "what style should this site have".
-argument-hint: [theme brief | path | url] | next | <unit> | (empty: brainstorm)
+argument-hint: "[theme brief | path | url] | next | <unit> | (empty: brainstorm)"
 ---
 
 # patine

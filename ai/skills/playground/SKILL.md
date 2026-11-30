@@ -1,7 +1,7 @@
 ---
 name: playground
 description: Create or update a playground under trash/playground/<ctx>/ — a gitignored folder of notes that tracks one piece of work (a refactor, review, audit, diagnostic or design exploration) and is registered in trash/playground/README.md. `load <ctx>` reads one back into the session to continue the work.
-argument-hint: [ctx_slug] [what the playground tracks] | load [ctx_slug]
+argument-hint: "[ctx_slug] [what the playground tracks] | load [ctx_slug]"
 disable-model-invocation: true
 ---
 

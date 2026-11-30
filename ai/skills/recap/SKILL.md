@@ -1,7 +1,7 @@
 ---
 name: recap
 description: Catch up on what the user was working on across every workspace, from the local history of Claude Code, Antigravity (agy) and opencode — a short summary per workspace, then a detailed recap of the chosen one and the exact command to resume its session, written like an aircraft maintenance manual (French Simplified Technical English, ASD-STE100 style). Use when the user asks "où j'en étais", "sur quoi je bossais", "fais-moi un recap", "remets-moi au jus", "reprendre là où j'étais", "what was I working on", "catch me up", or invokes /recap.
-argument-hint: [workspace-or-fragment] [--days N] [--tool claude|agy|opencode]
+argument-hint: "[workspace-or-fragment] [--days N] [--tool claude|agy|opencode]"
 ---
 
 # recap
