@@ -114,3 +114,5 @@ nixpkgs#buf
 nixpkgs#lazygit
 nixpkgs#scooter
 nixpkgs#yazi
+nixpkgs#ripdrag
+nixpkgs#kdePackages.breeze-icons

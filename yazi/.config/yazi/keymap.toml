@@ -1,0 +1,11 @@
+# Copy the hovered file to the system clipboard (wl-copy detects the type).
+[[mgr.prepend_keymap]]
+on   = [ "c", "w" ]
+run  = 'shell -- wl-copy < %h'
+desc = "Copy file to system clipboard"
+
+# Drag the selected files (or the hovered one) into another app.
+[[mgr.prepend_keymap]]
+on   = [ "c", "d" ]
+run  = 'shell -- ripdrag -x %s'
+desc = "Drag file with ripdrag"
