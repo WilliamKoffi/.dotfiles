@@ -51,8 +51,13 @@ print_message() {
     # Calculate the width for formatting
     max_width=$(get_max_type_width)
 
+    # Errors go to stderr; no colour when the stream is not a terminal
+    local fd=1 reset=$NC
+    [[ $type == error: ]] && fd=2
+    [[ -t $fd ]] || { color=''; reset=''; }
+
     # Format the message with consistent spacing after the colon
-    printf "${color}%-${max_width}s${NC}   %s\n" "$(echo "$type" | tr '[:lower:]' '[:upper:]')" "$message"
+    printf "${color}%-${max_width}s${reset}   %s\n" "${type^^}" "$message" >&$fd
 }
 
 # Usage example

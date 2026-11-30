@@ -1,11 +1,11 @@
 #!/bin/bash
 
+source "$(dirname "$(readlink -f "$0")")/library:log.sh"
+
 # Check if a directory was provided as an argument
 if [ $# -eq 0 ]; then
-    echo "Usage: $0 <directory>"
-    echo "Description: This script finds and prints all directories within"
-    echo "the specified directory that do not contain any subdirectories."
-    echo "If no argument is provided, it displays this usage information."
+    print_message error "Usage: $0 <directory>"
+    print_message info "Prints every directory under <directory> that has no subdirectories."
     exit 1
 fi
 

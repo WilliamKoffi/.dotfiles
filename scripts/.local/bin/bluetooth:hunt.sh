@@ -13,6 +13,8 @@
 # Walk slowly: -40 dBm is touching it, -90 dBm is the edge of range.
 
 set -uo pipefail
+source "$(dirname "$(readlink -f "$0")")/library:log.sh"
+[[ -t 1 ]] || SUCCESS='' INFO='' WARNING='' ERROR='' NC=''
 
 pattern="AirPods"
 mac=""
@@ -34,8 +36,8 @@ EOF
 }
 
 die() {
-    printf 'bluetooth:hunt.sh: %s\n' "$1" >&2
-    printf "try --help\n" >&2
+    print_message error "bluetooth:hunt.sh: $1"
+    print_message info "try --help" >&2
     exit 2
 }
 
@@ -109,14 +111,29 @@ hint() {
     esac
 }
 
+# Signal colour, same bands as hint
+tone() {
+    case "$1" in
+        -[0-5][0-9] | -60) printf '%b' "$SUCCESS" ;;
+        -6[1-9] | -7[0-5]) printf '%b' "$INFO" ;;
+        -7[6-9] | -8[0-9]) printf '%b' "$WARNING" ;;
+        *) printf '%b' "$ERROR" ;;
+    esac
+}
+
+meter() {
+    printf '%s  %s%4s dBm  [%s]  %-28s%b' "$1" "$(tone "$2")" "$2" "$(bar "$2")" "$(hint "$2")" "$NC"
+}
+
 report() {
-    printf '  %s  %4s dBm  [%s]  %-28s\n' "$1" "$2" "$(bar "$2")" "$(hint "$2")"
+    printf '  %s\n' "$(meter "$1" "$2")"
 }
 
 if ((!once)); then
-    printf 'Looking for "%s" — walk slowly, watch the bar.\n' "${pattern:-$mac}"
-    printf 'Nothing showing? Take them out of the case, or lid open + hold the\n'
-    printf 'back button ~5s until the light flashes white (pairing mode).\n\n'
+    print_message info "Looking for \"${pattern:-$mac}\" — walk slowly, watch the bar."
+    print_message info "Nothing showing? Take them out of the case, or lid open + hold the"
+    print_message info "back button ~5s until the light flashes white (pairing mode)."
+    echo
 fi
 
 while :; do
@@ -124,27 +141,28 @@ while :; do
         read -r found found_r <<<"$(resolve)"
         if [[ -z ${found:-} ]]; then
             if ((once)); then
-                printf 'no device matching "%s" is advertising right now\n' "$pattern" >&2
+                print_message error "no device matching \"$pattern\" is advertising right now"
                 exit 1
             fi
-            printf '\r  scanning… (nothing matching "%s" yet)          ' "$pattern"
+            printf '\r  %bscanning… (nothing matching "%s" yet)%b          ' "$WARNING" "$pattern" "$NC"
             sleep 2
             continue
         fi
         mac=$found
         if ((!once)); then
             printf '\r%*s\r' 60 ''
-            printf '  found %s (%s)\n\n' "$pattern" "$mac"
+            print_message success "found $pattern ($mac)"
+            echo
         fi
     fi
 
     rssi=$(rssi_of "$mac")
     if [[ -z $rssi ]]; then
         if ((once)); then
-            printf 'no signal from %s right now\n' "$mac" >&2
+            print_message error "no signal from $mac right now"
             exit 1
         fi
-        printf '\r  %s  no signal right now — keep walking       ' "$mac"
+        printf '\r  %s  %bno signal right now — keep walking%b       ' "$mac" "$WARNING" "$NC"
         sleep 1
         continue
     fi
@@ -154,6 +172,6 @@ while :; do
         exit 0
     fi
 
-    printf '\r  %s  %4s dBm  [%s]  %-28s' "$mac" "$rssi" "$(bar "$rssi")" "$(hint "$rssi")"
+    printf '\r  %s' "$(meter "$mac" "$rssi")"
     sleep 1
 done

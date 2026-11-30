@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source "$(dirname "$(readlink -f "$0")")/library:log.sh"
+
 # Claude Code with MCP servers on demand. Each server lives in
 # ~/.claude/mcp/<name>.json; nothing loads unless named here.
 # Words are server names, everything from the first dash goes to claude:
@@ -18,7 +20,7 @@ fi
 configs=()
 while [[ $# -gt 0 && $1 != -* ]]; do
     if [[ ! -f "$shelf/$1.json" ]]; then
-        echo "unknown server: $1 — run claude:mcp to list them" >&2
+        print_message error "unknown server: $1 — run claude:mcp to list them"
         exit 1
     fi
     configs+=("$shelf/$1.json")

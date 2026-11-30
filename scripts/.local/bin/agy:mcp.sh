@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source "$(dirname "$(readlink -f "$0")")/library:log.sh"
+
 # agy with MCP servers on demand, read from the same shelf as claude:mcp
 # (~/.claude/mcp/<name>.json). agy has no per-session config flag, so the
 # servers are added to its global config and removed again when it exits;
@@ -20,7 +22,7 @@ fi
 files=()
 while [[ $# -gt 0 && $1 != -* ]]; do
     if [[ ! -f "$shelf/$1.json" ]]; then
-        echo "unknown server: $1 — run agy:mcp to list them" >&2
+        print_message error "unknown server: $1 — run agy:mcp to list them"
         exit 1
     fi
     files+=("$shelf/$1.json")

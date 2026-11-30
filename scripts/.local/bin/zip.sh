@@ -350,7 +350,7 @@ zip_since_last() {
 
 # --- Execution ---
 if [[ -z "$MODE" ]]; then
-    echo "Please select a packaging mode:"
+    print_message info "Please select a packaging mode:"
     select MODE in "all" "recent" "since"; do
         case "$MODE" in
             all)
@@ -366,7 +366,7 @@ if [[ -z "$MODE" ]]; then
                 break
                 ;;
             *)
-                echo "Invalid selection. Choose 1 for 'all', 2 for 'recent' or 3 for 'since'."
+                print_message error "Invalid selection. Choose 1 for 'all', 2 for 'recent' or 3 for 'since'."
                 ;;
         esac
     done

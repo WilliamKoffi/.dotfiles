@@ -1,6 +1,6 @@
 #!/bin/bash
 
-. $LOG_MESSAGE_PATH
+source "$(dirname "$(readlink -f "$0")")/library:log.sh"
 
 # Default settings
 VERBOSE=false
@@ -46,7 +46,7 @@ while [[ "$#" -gt 0 ]]; do
             ;;
         -*)
             print_message error "Unknown option: $1"
-            echo "Use '${0##*/} --help' for usage information."
+            print_message info "Use '${0##*/} --help' for usage information."
             exit 1
             ;;
         *)
@@ -55,7 +55,7 @@ while [[ "$#" -gt 0 ]]; do
                 TARGET_PATH="$1"
             else
                 print_message error "Unexpected argument: $1"
-                echo "Use '${0##*/} --help' for usage information."
+                print_message info "Use '${0##*/} --help' for usage information."
                 exit 1
             fi
             shift
@@ -66,7 +66,7 @@ done
 # Validate that a path was provided
 if [ -z "$TARGET_PATH" ]; then
     print_message error "Error: No target directory specified"
-    echo "Use '${0##*/} --help' for usage information."
+    print_message info "Use '${0##*/} --help' for usage information."
     exit 1
 fi
 
@@ -115,7 +115,7 @@ while IFS= read -r -d $'\0' current_dir_path; do
 
 done < <(find "$BASE_DIR" -type d \( -name "vendor" -o -name "node_modules" \) -print0)
 
-echo "---"
+print_message info "---"
 
 if [ ${#filtered_paths[@]} -eq 0 ]; then
     print_message error "No directories matched all criteria in '$BASE_DIR'."

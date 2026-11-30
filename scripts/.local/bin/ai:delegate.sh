@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source "$(dirname "$(readlink -f "$0")")/library:log.sh"
+
 # Hand one prompt to a cheaper model, headless, and print its answer.
 # Callable from any main session (Claude Code, agy, opencode) through its shell.
 #   ai:delegate.sh "prompt"           free tier (opencode), falls back down the chain
@@ -9,7 +11,7 @@
 
 # Workers read the same rules as the main; stop them delegating again.
 if [[ -n $AI_DELEGATE ]]; then
-    echo "delegate: already inside a delegated worker, do the work yourself" >&2
+    print_message error "delegate: already inside a delegated worker, do the work yourself"
     exit 1
 fi
 export AI_DELEGATE=1
@@ -30,7 +32,7 @@ run_model() {
         opencode/*) "$opencode_bin" run --auto -m "$model" "$prompt" ;;
         agy/*)      agy --mode accept-edits --model "${model#agy/}" -p "$prompt" ;;
         claude/*)   claude -p --permission-mode acceptEdits --model "${model#claude/}" "$prompt" ;;
-        *)          echo "unknown model: $model" >&2; return 1 ;;
+        *)          print_message error "unknown model: $model"; return 1 ;;
     esac
 }
 
@@ -44,7 +46,7 @@ run_chain() {
             printf '%s\n' "$output"
             return 0
         fi
-        echo "delegate: $model failed, trying next" >&2
+        print_message warning "delegate: $model failed, trying next" >&2
     done
     return 1
 }
@@ -57,7 +59,7 @@ esac
 prompt="$*"
 [[ -z $prompt && ! -t 0 ]] && prompt="$(cat)"
 if [[ -z $prompt ]]; then
-    echo "usage: ai:delegate.sh [free|flash|sonnet|argon|opus] \"prompt\"" >&2
+    print_message error "usage: ai:delegate.sh [free|flash|sonnet|argon|opus] \"prompt\""
     exit 1
 fi
 

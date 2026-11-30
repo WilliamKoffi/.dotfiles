@@ -33,9 +33,7 @@ check_dependencies() {
 # Ensures the script is run with root privileges.
 check_root() {
     if [[ $EUID -ne 0 ]]; then
-        # Use a direct echo here since we might not have sourced the logger yet
-        # or to avoid sourcing just for this check. A simple message is fine.
-        echo "Error: This script must be run as root. Please use sudo."
+        print_message error "This script must be run as root. Please use sudo."
         exit 1
     fi
 }
@@ -148,7 +146,7 @@ do_mount() {
     mount_virtual_filesystems "$chroot_dir"
 
     print_message success "--- Chroot environment successfully mounted! ---"
-    echo "You can now enter the chroot using: sudo chroot ${chroot_dir} /bin/bash"
+    print_message info "You can now enter the chroot using: sudo chroot ${chroot_dir} /bin/bash"
 }
 
 do_umount() {

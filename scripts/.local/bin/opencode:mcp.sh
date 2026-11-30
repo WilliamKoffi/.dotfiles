@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source "$(dirname "$(readlink -f "$0")")/library:log.sh"
+
 # opencode with MCP servers on demand, read from the same shelf as claude:mcp
 # (~/.claude/mcp/<name>.json). opencode has no per-session config flag, so the
 # servers are injected into the global config's mcp map and the previous config
@@ -15,7 +17,7 @@ shelf="$HOME/.claude/mcp"
 config="$HOME/.config/opencode/opencode.json"
 
 # Progress goes to stderr, so the listing on stdout stays pipeable.
-verbose() { [[ -n ${OPENCODE_MCP_VERBOSE:-} ]] && printf '[mcp] %s\n' "$*" >&2; }
+verbose() { [[ -n ${OPENCODE_MCP_VERBOSE:-} ]] && print_message info "$*" >&2; }
 
 if [[ $# -eq 0 ]]; then
     for file in "$shelf"/*.json; do
@@ -28,7 +30,7 @@ files=()
 names=()
 while [[ $# -gt 0 && $1 != -* ]]; do
     if [[ ! -f "$shelf/$1.json" ]]; then
-        echo "unknown server: $1 — run opencode:mcp to list them" >&2
+        print_message error "unknown server: $1 — run opencode:mcp to list them"
         exit 1
     fi
     files+=("$shelf/$1.json")

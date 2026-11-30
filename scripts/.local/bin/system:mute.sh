@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source "$(dirname "$(readlink -f "$0")")/library:log.sh"
+
 # Liste des services à désactiver (différence entre les deux listes)
 SERVICES_TO_DISABLE=(
     "avahi-daemon.service"
@@ -16,12 +18,12 @@ SERVICES_TO_DISABLE=(
 disable_service() {
     local service=$1
     if systemctl is-active --quiet "$service"; then
-        echo "Arrêt et désactivation de $service"
+        print_message info "Arrêt et désactivation de $service"
         sudo systemctl stop "$service"
         sudo systemctl disable "$service"
         sudo systemctl mask "$service"  # Empêche toute réactivation accidentelle
     else
-        echo "$service n'est pas actif, désactivation seule"
+        print_message warning "$service n'est pas actif, désactivation seule"
         sudo systemctl disable "$service"
         sudo systemctl mask "$service"
     fi
@@ -32,12 +34,12 @@ for service in "${SERVICES_TO_DISABLE[@]}"; do
     if systemctl list-unit-files | grep -q "^$service"; then
         disable_service "$service"
     else
-        echo "Service $service non trouvé - ignoré"
+        print_message warning "Service $service non trouvé - ignoré"
     fi
 done
 
-echo "Opération terminée. Services désactivés:"
+print_message success "Opération terminée. Services désactivés:"
 for service in "${SERVICES_TO_DISABLE[@]}"; do
     status=$(systemctl is-enabled "$service" 2>/dev/null || echo "missing")
-    echo "- $service: $status"
+    print_message info "$service: $status"
 done

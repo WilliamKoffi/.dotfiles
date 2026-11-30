@@ -11,14 +11,15 @@
 #   HOSTS_FILE  hosts file (default: /etc/hosts)
 
 set -euo pipefail
+source "$(dirname "$(readlink -f "$0")")/library:log.sh"
 
 TLD="k3i"
 SERVICE="frankenphp"
 HOSTS_FILE="${HOSTS_FILE:-/etc/hosts}"
 
-ok()   { printf '[OK] %s\n' "$*"; }
-warn() { printf '[WARN] %s\n' "$*" >&2; }
-die()  { printf '[ERROR] %s\n' "$*" >&2; exit 1; }
+ok()   { print_message success "$*"; }
+warn() { print_message warning "$*" >&2; }
+die()  { print_message error "$*"; exit 1; }
 
 confirm() {
     local answer
@@ -103,10 +104,10 @@ else
 }"
 fi
 
-echo "Project: $NAME"
-echo "Domain: $DOMAIN"
-if [[ -n "$PROXY" ]]; then echo "Proxy: 127.0.0.1:$PROXY"; else echo "DocumentRoot: $DOCROOT"; fi
-((PHP)) && echo "PHP: FrankenPHP (php_server)"
+print_message info "Project: $NAME"
+print_message info "Domain: $DOMAIN"
+if [[ -n "$PROXY" ]]; then print_message info "Proxy: 127.0.0.1:$PROXY"; else print_message info "DocumentRoot: $DOCROOT"; fi
+((PHP)) && print_message info "PHP: FrankenPHP (php_server)"
 echo
 
 # --- Preflight: settle every conflict before touching anything ---
@@ -207,4 +208,4 @@ elif [[ -n "$SVC_USER" && ( -n "$SUDO" || $EUID -eq 0 ) ]] && ! sudo -u "$SVC_US
 fi
 
 echo
-echo "URL: http://$DOMAIN"
+print_message success "URL: http://$DOMAIN"

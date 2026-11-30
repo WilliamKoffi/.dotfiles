@@ -68,8 +68,8 @@ fail() {
     print_message error "Failed, see $1"
     rg -q 'Errcode: 13' "$1" 2>/dev/null || exit 1
     print_message warning "AppArmor blocks the folder. Allow trash/mariadb sandboxes once with:"
-    echo "  printf 'owner @{HOME}/**/trash/mariadb/ rw,\\nowner @{HOME}/**/trash/mariadb/** rwk,\\n' | sudo tee -a /etc/apparmor.d/local/mariadbd"
-    echo "  sudo apparmor_parser -r /etc/apparmor.d/mariadbd"
+    print_message info "printf 'owner @{HOME}/**/trash/mariadb/ rw,\\nowner @{HOME}/**/trash/mariadb/** rwk,\\n' | sudo tee -a /etc/apparmor.d/local/mariadbd"
+    print_message info "sudo apparmor_parser -r /etc/apparmor.d/mariadbd"
     exit 1
 }
 
