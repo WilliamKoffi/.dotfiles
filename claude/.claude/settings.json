@@ -27,6 +27,18 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.local/bin/telegram:notify.sh",
+            "timeout": 15,
+            "async": true
+          }
+        ]
+      }
     ]
   },
   "footerLinksRegexes": [],
