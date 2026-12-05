@@ -16,14 +16,25 @@ repo's own files win over anything this skill assumes.
 
 ## 1. Discover the layout (once per session, before any verb)
 
+**The protocol root.** The protocol folders (`tasks/`, `agents/`, `findings/`,
+`conventions/`, `CONVENTIONS.md`) live in one folder: `workstation/`. Older repos keep
+them at the repo root. Every `tasks/`, `agents/`, `findings/` and `conventions/` path in
+this skill and its references is relative to the protocol root. Three things stay at the
+repo root: `AGENTS.md`, `CLAUDE.md` / `GEMINI.md`, and the decision register
+`docs/decisions/`, because other tools read them there.
+
 ```bash
-ls AGENTS.md CLAUDE.md CONVENTIONS.md 2>/dev/null
-ls -d tasks docs/decisions decisions findings agents conventions 2>/dev/null
-ls tasks/ 2>/dev/null                      # lifecycle folders = the statuses
-cat tasks/TEMPLATE.toml tasks/TEMPLATE.yaml 2>/dev/null   # the task shape, field for field
-ls agents/*/AGENT.md 2>/dev/null           # the roles
+W=workstation; [ -d workstation ] || { [ -d tasks ] && W=.; }   # the protocol root
+ls AGENTS.md CLAUDE.md "$W/CONVENTIONS.md" 2>/dev/null
+ls -d docs/decisions decisions "$W"/{tasks,findings,agents,conventions} 2>/dev/null
+ls "$W/tasks/" 2>/dev/null                 # lifecycle folders = the statuses
+cat "$W"/tasks/TEMPLATE.{toml,yaml} 2>/dev/null   # the task shape, field for field
+ls "$W"/agents/*/AGENT.md 2>/dev/null      # the roles
 git log --oneline -5                       # the commit convention in use
 ```
+
+Move a root-level layout into `workstation/` only when the user asks, with `git mv`,
+in one commit that also updates the paths in `AGENTS.md`.
 
 Record what exists:
 

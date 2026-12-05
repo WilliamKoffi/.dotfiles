@@ -25,3 +25,5 @@ messages or PR bodies.
 @~/.dotfiles/ai/delegation.md
 
 @~/.dotfiles/ai/decisions-first.md
+
+@~/.dotfiles/ai/style.md

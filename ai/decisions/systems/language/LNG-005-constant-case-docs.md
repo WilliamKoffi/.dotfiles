@@ -2,7 +2,7 @@
 id = "LNG-005"
 title = "Files in docs/ are named in CONSTANT_CASE"
 system = "language"
-status = "locked"
+status = "superseded by LNG-006"
 date = 2026-11-26
 conflicts = []
 requires = []

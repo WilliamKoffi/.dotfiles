@@ -102,11 +102,14 @@ requires = []             # ids that must be taken too
 | [AGT-006](systems/agents/AGT-006-typescript-framework-systems.md) | TypeScript gains Solid and React folders, each with its query folder | agents | proposed |
 | [AGT-007](systems/agents/AGT-007-port-through-a-legacy-copy.md) | A port runs beside a frozen legacy copy, slice by slice, then switches at once | agents | locked |
 | [AGT-008](systems/agents/AGT-008-todo-is-the-intake-register.md) | `todo.md` is the intake register; a task ticks its line when it completes | agents | locked |
-| [LNG-001](systems/language/LNG-001-english-code-french-customer.md) | English everywhere except text the customer reads, in French | language | locked |
+| [LNG-001](systems/language/LNG-001-english-code-french-customer.md) | English everywhere except text the customer reads, in French | language | superseded by LNG-007 |
 | [LNG-002](systems/language/LNG-002-snake-case-data-keys.md) | Data keys are snake_case end to end | language | locked |
 | [LNG-003](systems/language/LNG-003-ship-existing-languages.md) | Ship only the languages the content exists in | language | locked |
 | [LNG-004](systems/language/LNG-004-one-word-type-names.md) | Models and enums are named in one word | language | locked |
-| [LNG-005](systems/language/LNG-005-constant-case-docs.md) | Files in docs/ are named in CONSTANT_CASE | language | locked |
+| [LNG-005](systems/language/LNG-005-constant-case-docs.md) | Files in docs/ are named in CONSTANT_CASE | language | superseded by LNG-006 |
+| [LNG-006](systems/language/LNG-006-docs-index-entry-points.md) | Files in docs/ are CONSTANT_CASE; each folder's entry point is index.md | language | locked |
+| [LNG-007](systems/language/LNG-007-product-docs-in-customer-language.md) | English everywhere except customer text and product docs, in the customer's language | language | locked |
+| [LNG-008](systems/language/LNG-008-one-name-end-to-end.md) | One name end to end: the wire field takes the column name | language | locked |
 | [STK-001](systems/stack/STK-001-pnpm.md) | pnpm is the package manager | stack | locked |
 | [STK-002](systems/stack/STK-002-bun.md) | Bun is the package manager and script runner | stack | locked |
 | [STK-004](systems/stack/STK-004-vertical-feature-slices.md) | Code is organised as vertical feature slices | stack | proposed |
@@ -117,11 +120,15 @@ requires = []             # ids that must be taken too
 | [STK-009](systems/stack/STK-009-protobuf-api-contract.md) | The API contract is `.proto`; the client picks JSON or binary by `Accept` | stack | locked |
 | [STK-010](systems/stack/STK-010-files-under-150-lines.md) | File size and splitting follow the grain convention | stack | locked |
 | [STK-011](systems/stack/STK-011-script-names.md) | A script is named `word.sh` or `context:name.sh`; a long script splits into a folder | stack | locked |
+| [STK-012](systems/stack/STK-012-no-hyphen-in-routes.md) | Routes carry no hyphen: one word per segment | stack | locked |
 | [DB-001](systems/database/DB-001-ulid-primary-keys.md) | ULID primary keys | database | locked |
 | [DB-002](systems/database/DB-002-nullable-timestamps-over-booleans.md) | Nullable *_at timestamps over booleans | database | locked |
 | [DB-003](systems/database/DB-003-sqlite-dev-mariadb-prod.md) | SQLite in development and tests, MariaDB in production | database | locked |
 | [DB-004](systems/database/DB-004-atomic-claim.md) | A once-only side effect claims a timestamp first | database | locked |
 | [DB-005](systems/database/DB-005-short-table-and-column-names.md) | Table and column names are the shortest clear noun | database | locked |
+| [DB-006](systems/database/DB-006-one-decision-vocabulary.md) | Every answered request uses one status vocabulary | database | locked |
+| [DB-007](systems/database/DB-007-member-table-over-role-columns.md) | Per-account state lives in a member table, never in role-prefixed columns | database | locked |
+| [DB-008](systems/database/DB-008-optional-concept-own-table.md) | An optional concept gets its own table, not nullable columns on its parent | database | locked |
 | [MNY-001](systems/money/MNY-001-integer-smallest-unit.md) | Money is an unsigned integer in the currency's smallest unit | money | locked |
 | [MNY-002](systems/money/MNY-002-direction-is-an-enum.md) | The direction of money is an enum, never a sign | money | locked |
 | [MNY-003](systems/money/MNY-003-one-display-formatter.md) | Amounts are displayed through one shared formatter | money | locked |

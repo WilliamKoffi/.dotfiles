@@ -1,6 +1,6 @@
 # init — scaffold the protocol in a repo that has none
 
-Only after confirming with the user: this writes a dozen files at the repo root and
+Only after confirming with the user: this writes a dozen files, most of them under `workstation/`, and
 changes how every later session works there. Never run it as a side effect of another verb.
 
 ## 1. Learn the repo before writing anything
@@ -22,26 +22,30 @@ If the repo already tracks work somewhere else (an issue tracker, a plan file, a
 
 ## 2. Write, smallest first
 
+All protocol folders go in one folder, `workstation/`. Only the entry points and the
+decision register stay at the repo root, because other tools read them there.
+
 ```text
 AGENTS.md                      # entry point: read order, workflow, owner table. Short.
 CLAUDE.md / GEMINI.md          # one line each: follow AGENTS.md
-tasks/
-  README.md                    # lifecycle, format rules, report shape
-  TEMPLATE.toml
-  {backlog,ready,running,blocked,completed,failed}/.gitkeep
-agents/
-  README.md                    # role table + the contract every AGENT.md follows
-  <role>/AGENT.md              # one per role found in §1
-findings/
-  README.md                    # categories, evidence rule, finding → task
-  TEMPLATE.md
-  <category>/.gitkeep
+workstation/
+  tasks/
+    README.md                  # lifecycle, format rules, report shape
+    TEMPLATE.toml
+    {backlog,ready,running,blocked,completed,failed}/.gitkeep
+  agents/
+    README.md                  # role table + the contract every AGENT.md follows
+    <role>/AGENT.md            # one per role found in §1
+  findings/
+    README.md                  # categories, evidence rule, finding → task
+    TEMPLATE.md
+    <category>/.gitkeep
 docs/decisions/
   README.md                    # format + the register table
   001-<slug>.md                # the decisions already visible in the repo
 ```
 
-`CONVENTIONS.md` (or `conventions/`) is written only if the repo has rules worth
+`workstation/CONVENTIONS.md` (or `workstation/conventions/`) is written only if the repo has rules worth
 stating; otherwise the entry point links to what exists (a style config, a doctrine
 file) and says the rules live there.
 

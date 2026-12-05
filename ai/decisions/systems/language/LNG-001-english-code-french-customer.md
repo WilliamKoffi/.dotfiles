@@ -2,7 +2,7 @@
 id = "LNG-001"
 title = "English everywhere except text the customer reads, in French"
 system = "language"
-status = "locked"
+status = "superseded by LNG-007"
 date = 2026-09-27
 conflicts = []
 requires = []
