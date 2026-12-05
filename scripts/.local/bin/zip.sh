@@ -49,24 +49,32 @@ Modes:
                        Respects .zipignore if present.
   since                Zip files added/modified since the last zip (committed, uncommitted
                        and untracked). Respects .zipignore if present.
+  files <path...>      Zip only the given files or folders, stored relative to the project
+                       root. Respects .zipignore if present. Recorded apart (files.zip + files.txt), so
+                       it never moves the 'since' baseline.
 
-Every zip records its time and git commit in ~/.zip-state/<folder>/last-zip
+Every zip records its time and git commit in ~/.zips/<folder>/last.txt
 (override the base with ZIP_STATE_DIR).
 
 Options:
   -o, --output <file>  Specify custom output archive name or path.
   -c, --commit <ref>   Git commit or ref for 'recent' mode (default: HEAD).
   -d, --dir <path>     Target directory to archive (default: git root or current directory).
+  -i, --ignore <glob>  Leave out a file, folder or glob on top of .zipignore, in every mode.
+                       Repeat it for more than one pattern. A name without a slash
+                       matches at any depth (node_modules, *.log).
   -h, --help           Display this help message and exit.
 
 Examples:
   $(basename "$0") all
   $(basename "$0") all -o build.zip
   $(basename "$0") all -d /path/to/project
+  $(basename "$0") all -i node_modules -i '*.log'
   $(basename "$0") recent
   $(basename "$0") recent HEAD~1
   $(basename "$0") recent -c a1b2c3d -o patch.zip
   $(basename "$0") since
+  $(basename "$0") files app/Models routes/web.php
 EOF
 }
 
@@ -74,11 +82,13 @@ MODE=""
 COMMIT_REF="HEAD"
 CUSTOM_OUTPUT=""
 TARGET_DIR=""
+FILES=()
+IGNORES=()
 
 # --- Argument Parsing ---
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        all|recent|since)
+        all|recent|since|files)
             MODE="$1"
             shift
             ;;
@@ -94,12 +104,20 @@ while [[ $# -gt 0 ]]; do
             TARGET_DIR="$2"
             shift 2
             ;;
+        -i|--ignore)
+            [[ -n "$2" ]] || { print_message error "$1 needs a pattern."; exit 1; }
+            IGNORES+=("$2")
+            shift 2
+            ;;
         -h|--help)
             print_usage
             exit 0
             ;;
         *)
-            if [[ "$MODE" == "recent" && "$COMMIT_REF" == "HEAD" ]]; then
+            if [[ "$MODE" == "files" ]]; then
+                FILES+=("$(readlink -f "$1")")
+                shift
+            elif [[ "$MODE" == "recent" && "$COMMIT_REF" == "HEAD" ]]; then
                 COMMIT_REF="$1"
                 shift
             else
@@ -128,27 +146,29 @@ fi
 
 BASE_DIR_NAME="$(basename "$PWD")"
 ZIPIGNORE_FILE=".zipignore"
-STATE_DIR="${ZIP_STATE_DIR:-$HOME/.zip-state}/$BASE_DIR_NAME"
-STATE_FILE="$STATE_DIR/last-zip"
+STATE_DIR="${ZIP_STATE_DIR:-$HOME/.zips}/$BASE_DIR_NAME"
+STATE_FILE="$STATE_DIR/last.txt"
 
 # --- Record when (and at which git commit) the last archive was made, and keep a copy of it ---
+# A third argument names the record (default "last": last.zip + last.txt).
 record_last_zip() {
-    local archive="$1" mode="$2" commit=""
+    local archive="$1" mode="$2" name="${3:-last}" commit=""
+    local state_file="$STATE_DIR/$name.txt"
     [[ -f "$archive" ]] || return 0
     if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
         commit="$(git rev-parse HEAD 2>/dev/null || true)"
     fi
     mkdir -p "$STATE_DIR"
-    cp -f "$archive" "$STATE_DIR/last.zip"
-    cat > "$STATE_FILE" <<EOF
+    cp -f "$archive" "$STATE_DIR/$name.zip"
+    cat > "$state_file" <<EOF
 time=$(date -Iseconds)
 commit=$commit
 mode=$mode
 dir=$PWD
 archive=$(readlink -f "$archive")
-copy=$STATE_DIR/last.zip
+copy=$STATE_DIR/$name.zip
 EOF
-    print_message info "Last zip recorded in: $STATE_DIR (commit ${commit:0:7})"
+    print_message info "Zip recorded in: $state_file (commit ${commit:0:7})"
 }
 
 # --- Read the commit recorded by the last archive ---
@@ -174,6 +194,26 @@ load_zipignore_patterns() {
             zipignore_patterns+=("$line")
         done < "$ZIPIGNORE_FILE"
     fi
+
+    build_ignore_args
+    zipignore_patterns+=("${ignore_globs[@]}")
+}
+
+# --- Turn the --ignore patterns into globs and zip exclude arguments ---
+# A name without a slash also matches at any depth, and a folder matches its content.
+ignore_globs=()
+ignore_args=()
+build_ignore_args() {
+    local pattern
+    ignore_globs=()
+    for pattern in "${IGNORES[@]}"; do
+        pattern="${pattern%/}"
+        ignore_globs+=("$pattern" "$pattern/*")
+        [[ "$pattern" != */* ]] && ignore_globs+=("*/$pattern" "*/$pattern/*")
+    done
+    ignore_args=()
+    [[ ${#ignore_globs[@]} -gt 0 ]] && ignore_args=(-x "${ignore_globs[@]}")
+    return 0
 }
 
 is_ignored() {
@@ -219,13 +259,14 @@ zip_all() {
     rm -f "$output_zip"
 
     print_message info "Creating full archive of '$PWD' into '$output_zip'..."
+    build_ignore_args
 
     if [[ -f "$ZIPIGNORE_FILE" ]]; then
         print_message info "Found $ZIPIGNORE_FILE, applying exclude rules..."
-        zip -r "$output_zip" . -x "$output_zip" "*.zip" -x @"$ZIPIGNORE_FILE"
+        zip -r "$output_zip" . -x "$output_zip" "*.zip" -x @"$ZIPIGNORE_FILE" "${ignore_args[@]}"
     else
         print_message info "No $ZIPIGNORE_FILE found. Archiving all project files..."
-        zip -r "$output_zip" . -x "$output_zip" "*.zip"
+        zip -r "$output_zip" . -x "$output_zip" "*.zip" "${ignore_args[@]}"
     fi
 
     print_message success "Archive created: $output_zip"
@@ -348,6 +389,40 @@ zip_since_last() {
     fi
 }
 
+# --- Mode: FILES ---
+# Zips the paths given on the command line (yazi selection), relative to the project root.
+zip_files() {
+    local output_zip="${CUSTOM_OUTPUT:-${BASE_DIR_NAME}_files.zip}" rel=() file
+
+    if [[ ${#FILES[@]} -eq 0 ]]; then
+        print_message error "'files' mode needs at least one path."
+        exit 1
+    fi
+
+    for file in "${FILES[@]}"; do
+        if [[ "$file" != "$PWD" && "$file" != "$PWD"/* ]]; then
+            print_message error "'$file' is outside the project '$PWD'."
+            exit 1
+        fi
+        rel+=("$(realpath --relative-to="$PWD" "$file")")
+    done
+
+    rm -f "$output_zip"
+    local exclude_args=(-x "$output_zip" "*.zip")
+    [[ -f "$ZIPIGNORE_FILE" ]] && exclude_args+=(-x @"$ZIPIGNORE_FILE")
+    build_ignore_args
+    exclude_args+=("${ignore_args[@]}")
+
+    print_message info "Packaging ${#rel[@]} selected path(s) from '$PWD'..."
+    if zip -qr "$output_zip" "${rel[@]}" "${exclude_args[@]}"; then
+        print_message success "Selected files zipped into: $output_zip ($(zipinfo -1 "$output_zip" | wc -l) entries)"
+        record_last_zip "$output_zip" files files
+    else
+        print_message error "Failed to create $output_zip"
+        return 1
+    fi
+}
+
 # --- Execution ---
 if [[ -z "$MODE" ]]; then
     print_message info "Please select a packaging mode:"
@@ -380,6 +455,9 @@ else
             ;;
         since)
             zip_since_last
+            ;;
+        files)
+            zip_files
             ;;
         *)
             print_usage

@@ -34,6 +34,8 @@ nixpkgs#luajit
 nixpkgs#asdf-vm
 nixpkgs#uv
 nixpkgs#bun
+nixpkgs#dotnet-sdk_10
+nixpkgs#csharp-ls
 
 # dev - build tools
 nixpkgs#cmake
