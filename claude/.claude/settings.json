@@ -61,11 +61,12 @@
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
     "php-lsp@claude-plugins-official": true,
-    "vercel@claude-plugins-official": true,
+    "vercel@claude-plugins-official": false,
     "lua-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "telegram@claude-plugins-official": true
+    "telegram@claude-plugins-official": true,
+    "paper-desktop@paper": false
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -78,6 +79,12 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "paper": {
+      "source": {
+        "source": "github",
+        "repo": "paper-design/agent-plugins"
       }
     }
   },
@@ -119,6 +126,7 @@
       "autoCompactWindow": 1000000
     }
   },
+  "advisorModel": "opus",
   "tui": "fullscreen",
   "theme": "auto",
   "switchModelsOnFlag": true,
