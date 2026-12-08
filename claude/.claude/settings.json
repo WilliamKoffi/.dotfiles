@@ -24,34 +24,6 @@
             "type": "command",
             "command": "~/.dotfiles/ai/hooks/tutor/correct.sh",
             "timeout": 90
-          },
-          {
-            "type": "command",
-            "command": "~/.local/bin/telegram:listen.sh stop",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/telegram:notify.sh",
-            "timeout": 86400,
-            "asyncRewake": true
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.local/bin/telegram:listen.sh stop",
-            "timeout": 10
           }
         ]
       }
@@ -65,7 +37,7 @@
     "lua-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "telegram@claude-plugins-official": true,
+    "telegram@claude-plugins-official": false,
     "paper-desktop@paper": false
   },
   "extraKnownMarketplaces": {

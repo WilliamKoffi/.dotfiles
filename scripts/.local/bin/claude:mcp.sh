@@ -7,6 +7,7 @@ source "$(dirname "$(readlink -f "$0")")/library:log.sh"
 # Words are server names, everything from the first dash goes to claude:
 #   claude:mcp                     list the servers
 #   claude:mcp neon railway -c     resume with Neon and Railway
+#   claude --settings ~/.claude/telegram.json   Telegram notify and reply hooks, for when away
 
 shelf="$HOME/.claude/mcp"
 

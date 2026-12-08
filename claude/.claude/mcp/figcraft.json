@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "figcraft": { "command": "figcraft-cli", "args": ["mcp"] }
+    "figcraft": { "command": "figcraft-cli", "args": ["mcp", "--attach", "47800"] }
   }
 }

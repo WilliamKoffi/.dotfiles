@@ -49,6 +49,9 @@ Modes:
                        Respects .zipignore if present.
   since                Zip files added/modified since the last zip (committed, uncommitted
                        and untracked). Respects .zipignore if present.
+  init                 Write a .zipignore at the project root. Pick the patterns with fzf
+                       (TAB marks, Ctrl-A marks all). Without fzf, it writes the defaults.
+                       Patterns already in .zipignore are kept, new ones are appended.
   files <path...>      Zip only the given files or folders, stored relative to the project
                        root. Respects .zipignore if present. Recorded apart (files.zip + files.txt), so
                        it never moves the 'since' baseline.
@@ -66,6 +69,7 @@ Options:
   -h, --help           Display this help message and exit.
 
 Examples:
+  $(basename "$0") init
   $(basename "$0") all
   $(basename "$0") all -o build.zip
   $(basename "$0") all -d /path/to/project
@@ -88,7 +92,7 @@ IGNORES=()
 # --- Argument Parsing ---
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        all|recent|since|files)
+        all|recent|since|files|init)
             MODE="$1"
             shift
             ;;
@@ -423,6 +427,65 @@ zip_files() {
     fi
 }
 
+# --- Mode: INIT ---
+# Writes .zipignore from patterns picked with fzf: the defaults found in the project first,
+# then the project's top-level entries. Nothing absent from the project is listed.
+# Patterns use the zip -x form (folder/*): '*' also matches '/', so '*/x/*' catches x at any depth.
+ZIPIGNORE_DEFAULTS=(
+    ".git/*" "*/node_modules/*" "node_modules/*" "vendor/*" ".env" ".env.*" "*.log" "*.DS_Store"
+    ".idea/*" ".vscode/*" "dist/*" "build/*" "target/*" "*/__pycache__/*" ".venv/*" "storage/logs/*" "trash/*"
+)
+# True when the pattern matches something in the project: 'x/*' needs x, '*/x/*' needs a nested x.
+pattern_exists() {
+    local name="${1%/\*}" depth=()
+    [[ "$name" == "*/"* ]] && { name="${name#\*/}"; depth=(--min-depth 2); }
+    if [[ "$name" != *[*?]* && ${#depth[@]} -eq 0 ]]; then
+        [[ -e "$name" ]]
+    else
+        fd -H --no-ignore -E .git "${depth[@]}" -g "$name" -1 -q
+    fi
+}
+
+zip_init() {
+    local picked=() found=() entry added=0
+
+    for entry in "${ZIPIGNORE_DEFAULTS[@]}"; do
+        pattern_exists "$entry" && found+=("$entry")
+    done
+
+    if command -v fzf >/dev/null 2>&1; then
+        mapfile -t picked < <(
+            {
+                [[ ${#found[@]} -gt 0 ]] && printf '%s\n' "${found[@]}"
+                for entry in * .[!.]*; do
+                    [[ -e "$entry" ]] || continue
+                    [[ -d "$entry" ]] && entry+="/*"
+                    printf '%s\n' "$entry"
+                done
+            } | awk '!seen[$0]++' \
+              | fzf --multi --prompt='.zipignore> ' \
+                    --header='TAB: mark   Ctrl-A: mark all   Enter: write' \
+                    --bind 'ctrl-a:select-all'
+        ) || true
+    else
+        print_message warning "fzf not found. Writing the default patterns found in the project."
+        picked=("${found[@]}")
+    fi
+
+    if [[ ${#picked[@]} -eq 0 ]]; then
+        print_message warning "No pattern picked. $ZIPIGNORE_FILE is unchanged."
+        return 0
+    fi
+
+    touch "$ZIPIGNORE_FILE"
+    for entry in "${picked[@]}"; do
+        grep -qxF -- "$entry" "$ZIPIGNORE_FILE" && continue
+        printf '%s\n' "$entry" >> "$ZIPIGNORE_FILE"
+        added=$((added + 1))
+    done
+    print_message success "$added pattern(s) added to $PWD/$ZIPIGNORE_FILE"
+}
+
 # --- Execution ---
 if [[ -z "$MODE" ]]; then
     print_message info "Please select a packaging mode:"
@@ -458,6 +521,9 @@ else
             ;;
         files)
             zip_files
+            ;;
+        init)
+            zip_init
             ;;
         *)
             print_usage

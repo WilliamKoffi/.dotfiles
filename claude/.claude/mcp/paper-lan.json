@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "paper": {
+      "command": "bash",
+      "args": ["-c", "ssh -fN -o BatchMode=yes paper-lan 2>/dev/null; PAPER_DESKTOP_URL=http://127.0.0.1:29979 exec \"$HOME/.paper/bin/paper\" mcp"]
+    }
+  }
+}

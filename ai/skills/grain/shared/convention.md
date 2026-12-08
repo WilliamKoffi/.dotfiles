@@ -813,6 +813,9 @@ ledger finding.
 
 - `naming` — applies the family's `## slice` naming convention to one subfolder
   without running the pipeline.
+- `status` — reports per root which waves are done, which remain, and the next
+  command. It **reads** the ledger, unlike `naming`, but writes nothing: its
+  grant holds no `Write` and no `Edit`.
 
 A non-wave skill: opens no finding, closes none, and is never a prerequisite for
 a wave. Its absence from §8 is deliberate — the wave order is a sequence, and a
