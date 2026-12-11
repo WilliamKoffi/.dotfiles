@@ -163,8 +163,8 @@ alias opencode:mcp="opencode:mcp.sh"
 # ─── Additional Sources ───────────────────────────────────────────────────────
 source "$HOME/.dotfiles/bash/.config/bash/main.sh"
 
-eval "$(undo init zsh)"
-eval "$(atuin init zsh)"
+#eval "$(undo init zsh)"
+#eval "$(atuin init zsh)"
 
 # >>> railway initialize >>>
 source "$HOME/.railway/env"

@@ -5,8 +5,9 @@
 #              Linux chroot environments. It sources a library for its core logic.
 
 # --- Setup ---
-# Get the directory where the script is located.
-SCRIPT_DIR="$(dirname "$0")"
+# Get the real directory of the script, even when it runs through a symlink.
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
 
 # Source the necessary libraries for core logic and logging.
 source "${SCRIPT_DIR}/library:log.sh"
@@ -24,6 +25,11 @@ show_help() {
     echo "  mount DEVICE [MOUNT_POINT]   Mounts the specified device."
     echo "                               If MOUNT_POINT is not provided, it defaults to"
     echo "                               '${DEFAULT_CHROOT_DIR}'."
+    echo "                               Then opens a shell inside the chroot."
+    echo ""
+    echo "  enter [MOUNT_POINT]          Opens a shell inside a chroot already mounted."
+    echo "                               If MOUNT_POINT is not provided, it defaults to"
+    echo "                               '${DEFAULT_CHROOT_DIR}'."
     echo ""
     echo "  umount [MOUNT_POINT]         Unmounts the chroot environment."
     echo "                               If MOUNT_POINT is not provided, it defaults to"
@@ -32,11 +38,23 @@ show_help() {
     echo "  -h, --help                   Displays this help message."
     echo ""
     echo "Examples:"
-    echo "  sudo $(basename "$0") mount /dev/sda1"
-    echo "  sudo $(basename "$0") umount /mnt/my_chroot"
+    echo "  $(basename "$0") mount /dev/sda1"
+    echo "  $(basename "$0") enter"
+    echo "  $(basename "$0") umount /mnt/my_chroot"
 }
 
 # --- Main Script Logic ---
+
+# The help needs no root and no dependency.
+if [[ "$1" == "-h" || "$1" == "--help" ]]; then
+    show_help
+    exit 0
+fi
+
+# Run again through sudo by absolute path: sudo does not search ~/.local/bin.
+if [[ $EUID -ne 0 ]]; then
+    exec sudo "$SCRIPT_PATH" "$@"
+fi
 
 # Perform initial checks before proceeding.
 check_root
@@ -48,6 +66,12 @@ case "$1" in
         # Call the main mount function from the library.
         # Pass the device ($2) and optional mount point ($3).
         do_mount "$2" "$3"
+        ;;
+    enter)
+        # Open a shell in a chroot already mounted ($2, optional).
+        chroot_dir="${2:-$DEFAULT_CHROOT_DIR}"
+        mountpoint -q "$chroot_dir" || die "${chroot_dir} is not mounted. Run 'mount' first."
+        enter_chroot "$chroot_dir"
         ;;
     umount)
         # Call the main unmount function from the library.

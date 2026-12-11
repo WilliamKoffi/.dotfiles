@@ -146,7 +146,18 @@ do_mount() {
     mount_virtual_filesystems "$chroot_dir"
 
     print_message success "--- Chroot environment successfully mounted! ---"
-    print_message info "You can now enter the chroot using: sudo chroot ${chroot_dir} /bin/bash"
+    enter_chroot "$chroot_dir"
+}
+
+# Open a shell inside the chroot. The mounts stay in place after the shell exits.
+enter_chroot() {
+    local chroot_dir="$1"
+    local shell="/bin/bash"
+    [[ -x "${chroot_dir}${shell}" ]] || shell="/bin/sh"
+
+    print_message info "Entering the chroot with ${shell}. Type 'exit' to leave."
+    chroot "$chroot_dir" "$shell" -l
+    print_message info "Left the chroot. Unmount it with: system:xchroot.sh umount ${chroot_dir}"
 }
 
 do_umount() {
