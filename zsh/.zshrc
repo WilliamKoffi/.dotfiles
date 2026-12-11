@@ -132,6 +132,9 @@ bindkey '^E' forward-word
 # You may need to manually set your language environment
 export LANG=en_US.UTF-8
 
+# One shared build folder for every Rust project, cleared with `cargo clean`
+export CARGO_TARGET_DIR="$HOME/.cache/cargo/target"
+
 # Preferred editor for local and remote sessions
 # if [[ -n $SSH_CONNECTION ]]; then
 #   export EDITOR='vim'

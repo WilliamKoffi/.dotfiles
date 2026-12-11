@@ -61,6 +61,7 @@ nixpkgs#axel
 nixpkgs#stow
 nixpkgs#fd
 nixpkgs#htop
+nixpkgs#dua
 nixpkgs#xh
 
 # media
