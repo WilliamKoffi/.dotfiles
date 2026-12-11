@@ -2,7 +2,7 @@
 
 local modifier = "SUPER"
 local console = "rio"
-local files = "thunar"
+local files = "luciole"
 local launcher = "rofi -show drun"
 
 return function(display, path)

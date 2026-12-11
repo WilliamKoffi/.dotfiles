@@ -133,7 +133,7 @@ end)
 -- 6. Apply Window Rules
 display.window_rule({ match = { class = "^(Code|Windsurf|dev\\.zed\\.Zed|cursor)$" }, workspace = "2 silent" })
 display.window_rule({ match = { class = "^(rio)$" }, workspace = "special:magic silent" })
-display.window_rule({ match = { class = "^(thunar)$" }, float = true, center = true, size = { 800, 600 } })
+display.window_rule({ match = { class = "^(dev\\.noctalia\\.luciole)$" }, float = true, center = true, size = { 800, 600 } })
 display.window_rule({ match = { class = "^(rio)$" }, float = true, center = true, size = { 1000, 800 } })
 display.window_rule({ match = { class = "^(localsend_app)$" }, float = true, center = true, size = { 800, 600 } })
 display.window_rule({ match = { class = "^(blueman-manager)$" }, float = true, center = true, size = { 1000, 800 } })
