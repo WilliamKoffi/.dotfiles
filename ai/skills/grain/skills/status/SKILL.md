@@ -97,6 +97,8 @@ User rule: a `context: fork` wave falls outside session checkpoints.
 
 ## Output
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 One block per root, short:
 
 ```

@@ -227,6 +227,8 @@ write the replacement, or choose between two branches doctrine leaves open.
 
 ## Output
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 One complete ledger set per root in `capability.json.roots[]`, written
 independently under `trash/grain/roots/<root>/` (`convention.md` §7.0). Write
 each manifest last: it reports counts, so it cannot be correct before the shards
@@ -249,7 +251,10 @@ not left to taste:
 
 ### Top-up — re-surveying a scope that was already surveyed
 
-Invoked deliberately, never automatically. It exists because a survey that
+Invoked deliberately, never automatically: the argument starts with the word
+`top-up`, as in `/grain:survey top-up app/`. `grain:check` invokes it that way
+after its own verification; that still counts as deliberate, because the user
+ran `check` (`convention.md` §8b). It exists because a survey that
 under-reports is otherwise unrepairable: only `survey` sees the whole scope, the
 overlap rule refuses a second look, and `literal` and every other findings-driven
 wave is explicitly forbidden a discovery mode. Without this branch the run's

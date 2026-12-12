@@ -151,5 +151,7 @@ The rewrite moves code. It does not change what the code does — see §5.
 
 ## Reporting
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 Per §C12, then close with counts of `closed`, `deferred`, and `blocked`, and
 one line stating the ledger persists for a resumed run.

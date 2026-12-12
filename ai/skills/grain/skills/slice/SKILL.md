@@ -77,6 +77,8 @@ belongs in `sites[].range`, never in `note` prose.
 
 ## Output
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 `convention.md` §7.6 governs. Your files: `waves/slice.json`, the `waves.slice`
 key of the manifest, `events.jsonl` (open and close, `decision` plane),
 `coverage.json`, `concerns/`, and `stale` markers per §7.6.

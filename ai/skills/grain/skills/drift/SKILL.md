@@ -127,6 +127,8 @@ plaintext for the human reading it; the events do not.
 
 ## Report
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 - Findings closed, by shard
 - Remaining open findings, with their owning wave **and their `kind`** — and,
   separately, the count of open findings whose `kind` their owning wave does not

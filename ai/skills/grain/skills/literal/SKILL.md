@@ -180,6 +180,8 @@ wave will carry it as a known gap rather than a regression.
 
 ## Output
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 `convention.md` §7.6 governs. Your files: `waves/literal.json`, the
 `waves.literal` key of the manifest, `events.jsonl` (open and close, `decision`
 plane), `coverage.json`, `concerns/`, and `stale` on any `plan.json` entry whose

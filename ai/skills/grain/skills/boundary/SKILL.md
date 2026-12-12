@@ -61,6 +61,8 @@ own.
 
 ## Output
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 `convention.md` §7.6 governs. Your files: `waves/boundary.json`, the
 `waves.boundary` key of the manifest, `events.jsonl` (open and close, `decision`
 plane), `coverage.json`, `concerns/`, `stale` markers, and findings **raised**

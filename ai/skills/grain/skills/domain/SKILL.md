@@ -117,6 +117,8 @@ usual case, and the wave should know before it starts rather than after.
 
 ## Output
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 `convention.md` §7.6 governs. Your files: `waves/domain.json`, the
 `waves.domain` key of the manifest, `events.jsonl` (open and close, `decision`
 plane), `coverage.json`, `concerns/`, `stale` markers, and findings **raised**

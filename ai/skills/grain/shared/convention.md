@@ -816,6 +816,16 @@ ledger finding.
 - `status` — reports per root which waves are done, which remain, and the next
   command. It **reads** the ledger, unlike `naming`, but writes nothing: its
   grant holds no `Write` and no `Edit`.
+- `check` — verifies that every undecided finding and plan entry still points
+  at a file and symbol that exist, reports each as valid, moved, gone or
+  symbol-missing, then runs `survey` in `top-up` mode on `ledger.scopes[]`.
+  It writes nothing itself and repairs no coordinate: §7.6 stays the duty of
+  the wave that moved the path, and `survey` stays the only author of the
+  findings the top-up appends.
+- `joinery` — reads one problem (a finding id, a `path[:symbol]` or a
+  description) and recommends the simplest fix, then a design pattern only if
+  that fix falls short, filtered through §1 and the family rulebook. It names
+  the wave that would apply it. Read-only.
 
 A non-wave skill: opens no finding, closes none, and is never a prerequisite for
 a wave. Its absence from §8 is deliberate — the wave order is a sequence, and a
@@ -983,3 +993,19 @@ Corrections are kind and educational. Never show bad code without immediately
 following it with the fix. If the code is already right, say so and say why.
 Readability beats academic purity — when a rule would make code worse, note the
 tradeoff and take the readable option, recording it as `exempt:readability`.
+
+### 9.1 — Report language
+
+Every skill writes its **report to the user** in French controlled language:
+about 80 % of ASD-STE100, adapted to French. The rules are owned by
+`~/.claude/skills/ste/SKILL.md`; read them there, never copy them here.
+
+- Short sentences. One idea per sentence. Active voice.
+- Steps in a numbered list. One word, one meaning. No filler.
+- Ids, paths, commands, `kind` values and field names stay as they are.
+
+The report is for a human who must take a decision, so a choice is stated as
+options and one recommendation, never as an open question.
+
+Ledger artifacts stay in English: `note`, `disposition`, every JSON field,
+`events.jsonl`. They are machine records, and a later wave reads them.

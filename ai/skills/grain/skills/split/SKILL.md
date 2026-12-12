@@ -50,6 +50,8 @@ Consult the `## slice` section of the rulebook — you re-decide nothing.
 
 ## Output
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 `convention.md` §7.6 governs. Your files: `waves/split.json`, the `waves.split`
 key of the manifest, `events.jsonl` (open and close, `decision` plane),
 `coverage.json`, `concerns/`, `stale` markers, and findings **raised** on

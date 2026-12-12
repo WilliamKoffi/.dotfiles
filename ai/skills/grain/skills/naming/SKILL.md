@@ -65,6 +65,8 @@ it on a scope you care about.
 
 ## Reporting
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 | File | Old → new | Rule | Call sites updated |
 |------|-----------|------|-------------------:|
 

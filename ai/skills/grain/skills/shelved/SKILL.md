@@ -178,6 +178,8 @@ Never close a finding you did not actually rewrite.
 
 ## Report format
 
+Write the report in French controlled language, `convention.md` §9.1.
+
 Per violation, in this order:
 
 1. **🚨 Issue** — the rule number and a four-word name (`§S3 — filter in signature`)

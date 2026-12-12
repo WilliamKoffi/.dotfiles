@@ -272,3 +272,7 @@ It does not rank tools or recommend adoption. If a preferred tool is absent,
 It does not resolve stack ambiguity by judgment. A root whose manifests give
 contradictory signals is recorded with `stack: null` and an `ambiguous` note,
 and the human rules on it.
+
+## Report
+
+Write the report in French controlled language, `convention.md` §9.1.
