@@ -52,6 +52,7 @@ Systems and frameworks (closed list; adding one is a decision in `agents/`):
 | rust/axum | `AXM` | axum HTTP layer (AGT-005) |
 | rust/sqlx | `SQX` | sqlx queries and database tests (AGT-005) |
 | rust/sea-query | `SQY` | Schema written with sea-query (AGT-005) |
+| rust/laravel | `LRS` | Applications built on laravel-rust (AGT-009) |
 
 ## Rules
 
@@ -102,6 +103,7 @@ requires = []             # ids that must be taken too
 | [AGT-006](systems/agents/AGT-006-typescript-framework-systems.md) | TypeScript gains Solid and React folders, each with its query folder | agents | proposed |
 | [AGT-007](systems/agents/AGT-007-port-through-a-legacy-copy.md) | A port runs beside a frozen legacy copy, slice by slice, then switches at once | agents | locked |
 | [AGT-008](systems/agents/AGT-008-todo-is-the-intake-register.md) | `todo.md` is the intake register; a task ticks its line when it completes | agents | locked |
+| [AGT-009](systems/agents/AGT-009-rust-laravel-system.md) | Rust gains a Laravel framework folder | agents | locked |
 | [LNG-001](systems/language/LNG-001-english-code-french-customer.md) | English everywhere except text the customer reads, in French | language | superseded by LNG-007 |
 | [LNG-002](systems/language/LNG-002-snake-case-data-keys.md) | Data keys are snake_case end to end | language | locked |
 | [LNG-003](systems/language/LNG-003-ship-existing-languages.md) | Ship only the languages the content exists in | language | locked |
@@ -212,3 +214,9 @@ requires = []             # ids that must be taken too
 | [SQX-001](systems/rust/sqlx/SQX-001-checked-sql.md) | SQL is written raw and checked at compile time | rust/sqlx | locked |
 | [SQX-002](systems/rust/sqlx/SQX-002-sqlx-test.md) | Database tests use `#[sqlx::test]` | rust/sqlx | locked |
 | [SQY-001](systems/rust/sea-query/SQY-001-schema-writes-sql.md) | The schema is written in Rust and emitted as committed SQL | rust/sea-query | locked |
+| [LRS-001](systems/rust/laravel/LRS-001-framework-first.md) | The framework's own feature comes before another crate | rust/laravel | locked |
+| [LRS-002](systems/rust/laravel/LRS-002-feature-slices.md) | Slices live in `src/features/`; migrations stay in one folder | rust/laravel | locked |
+| [LRS-003](systems/rust/laravel/LRS-003-bound-queries.md) | Queries bind their values, and a test runs each one | rust/laravel | locked |
+| [LRS-004](systems/rust/laravel/LRS-004-forward-migrations.md) | A migration that has run is never edited | rust/laravel | locked |
+| [LRS-005](systems/rust/laravel/LRS-005-tests-outside-the-source.md) | Tests use `#[laravel::test]` and live outside the source | rust/laravel | locked |
+| [LRS-006](systems/rust/laravel/LRS-006-one-wire-layer.md) | One layer encodes replies, decodes bodies and renders errors | rust/laravel | locked |
