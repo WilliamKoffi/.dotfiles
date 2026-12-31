@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "open-design": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "export PATH=\"$HOME/.local/share/open-design/bin:$HOME/.local/share/open-design/node/bin:$PATH\"; root=\"$HOME/Applications/open-design\"; curl -sf -m 2 http://127.0.0.1:7456/api/health >/dev/null || (cd \"$root\" && exec setsid pnpm tools-dev start daemon --daemon-port 7456) </dev/null >\"$HOME/.local/share/open-design/daemon.log\" 2>&1 & exec node \"$root/apps/daemon/bin/od.mjs\" mcp --daemon-url http://127.0.0.1:7456"
+      ]
+    }
+  }
+}

@@ -15,7 +15,7 @@
       "Bash(~/.local/bin/ai:delegate.sh:*)"
     ]
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -79,7 +79,7 @@
       "autoCompactWindow": 1000000
     },
     "claude-fable-5-2": {
-      "effortLevel": "high",
+      "effortLevel": "low",
       "autoCompactWindow": 600000
     },
     "claude-haiku-5-5": {
