@@ -27,24 +27,30 @@ print_message() {
     local type="$1:"
     local message="$2"
     local color
+    local label
     local max_width
 
     # Set color based on the type of message
     case "$type" in
     info:)
         color=$INFO
+        label="INFO:"
         ;;
     warning:)
         color=$WARNING
+        label="WARNING:"
         ;;
     error:)
         color=$ERROR
+        label="ERROR:"
         ;;
     success:)
         color=$SUCCESS
+        label="SUCCESS:"
         ;;
     *)
         color=$NC
+        label=$type
         ;;
     esac
 
@@ -57,7 +63,7 @@ print_message() {
     [[ -t $fd ]] || { color=''; reset=''; }
 
     # Format the message with consistent spacing after the colon
-    printf "${color}%-${max_width}s${reset}   %s\n" "${type^^}" "$message" >&$fd
+    printf "${color}%-${max_width}s${reset}   %s\n" "$label" "$message" >&$fd
 }
 
 # Usage example

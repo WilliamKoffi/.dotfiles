@@ -63,7 +63,7 @@ todo() {
 	done
 
 	"$bin" "$@"
-	local status=$?
+	local exit_code=$?
 
 	# The binary chdir's into the todos directory itself, so the editor opens
 	# there. That cannot reach the parent shell, though, and the old Bash
@@ -72,7 +72,7 @@ todo() {
 		cd "$HOME/lab/temp/todos" 2>/dev/null
 	fi
 
-	return $status
+	return $exit_code
 }
 
 unalias ll 2>/dev/null
